@@ -1,4 +1,0 @@
-interface:
-  display_name: "Observability Coverage Audit"
-  short_description: "Observability Coverage Audit"
-  default_prompt: "Use $observability-coverage-audit to scan for swallowed catches, raw console calls, and ensure Sentry logging integration coverage."

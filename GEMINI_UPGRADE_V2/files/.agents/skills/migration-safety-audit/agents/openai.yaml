@@ -1,4 +1,0 @@
-interface:
-  display_name: "Migration Safety Audit"
-  short_description: "Migration Safety Audit"
-  default_prompt: "Use $migration-safety-audit to inspect database migrations, check sync rules parity, and warn about destructive SQL commands."

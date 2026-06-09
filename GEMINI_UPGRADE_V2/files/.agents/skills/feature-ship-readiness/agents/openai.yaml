@@ -1,4 +1,0 @@
-interface:
-  display_name: "Feature Ship Readiness"
-  short_description: "Feature Ship Readiness"
-  default_prompt: "Use $feature-ship-readiness first when a feature needs triage; it should decide the minimum audit set and the next actions before merge."

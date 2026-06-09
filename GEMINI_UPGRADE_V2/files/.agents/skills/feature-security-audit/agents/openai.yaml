@@ -1,4 +1,0 @@
-interface:
-  display_name: "Feature Security Audit"
-  short_description: "Feature Security Audit"
-  default_prompt: "Use $feature-security-audit to inspect one feature for authz, injection, storage, route, and parity risks, then rank the findings by severity."

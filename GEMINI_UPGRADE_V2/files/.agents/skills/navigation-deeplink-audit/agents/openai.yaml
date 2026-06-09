@@ -1,4 +1,0 @@
-interface:
-  display_name: "Navigation & Deep Link Audit"
-  short_description: "Navigation & Deep Link Audit"
-  default_prompt: "Use $navigation-deeplink-audit to verify screen navigators, auth gates, deep linking targets, and fallback routes."

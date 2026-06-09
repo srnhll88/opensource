@@ -1,4 +1,0 @@
-interface:
-  display_name: "Push Notification Audit"
-  short_description: "Push Notification Audit"
-  default_prompt: "Use $push-notification-audit to check notifications code for token registration lifecycle, channel settings, preference gates, or retry loops."

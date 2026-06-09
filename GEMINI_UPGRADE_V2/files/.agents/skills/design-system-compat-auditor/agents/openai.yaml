@@ -1,4 +1,0 @@
-interface:
-  display_name: "Design System Compatibility Auditor"
-  short_description: "Design System Compatibility Auditor"
-  default_prompt: "Use $design-system-compat-auditor to check canonical screen shells, ds import discipline, token usage, and regression versus baseline where relevant."

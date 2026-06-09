@@ -1,4 +1,0 @@
-interface:
-  display_name: "Release Governance Audit"
-  short_description: "Audit repository release automation, CODEOWNERS, dependency update policy, changelog fresh"
-  default_prompt: "Use $release-governance-audit to audit the relevant repo surface and produce JSON/Markdown/SARIF evidence."

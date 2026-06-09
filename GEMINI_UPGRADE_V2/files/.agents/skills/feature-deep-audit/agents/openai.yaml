@@ -1,4 +1,0 @@
-interface:
-  display_name: "Feature Deep Audit"
-  short_description: "Feature Deep Audit"
-  default_prompt: "Use $feature-deep-audit after specialized audits to inspect one feature for architectural drift, persistence leaks, and state-management risks."

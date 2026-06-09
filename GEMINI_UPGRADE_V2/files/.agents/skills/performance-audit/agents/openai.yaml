@@ -1,4 +1,0 @@
-interface:
-  display_name: "Performance Audit"
-  short_description: "Performance Audit"
-  default_prompt: "Use $performance-audit to inspect render-path, list, import, timer, and async-io performance risks and summarize the highest-value fixes first."

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Expo Config Audit"
-  short_description: "Expo Config Audit"
-  default_prompt: "Use $expo-config-audit to scan your Expo config files, report permission/update conflicts, and output the recommended config fix steps."
