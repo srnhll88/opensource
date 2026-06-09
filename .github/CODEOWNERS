@@ -1,0 +1,43 @@
+# CODEOWNERS
+# Replace @srnhll88 with the real maintainer/team handle before enforcing required reviews.
+
+# Default ownership
+* @srnhll88
+
+# Critical automation and governance surfaces
+.github/ @srnhll88
+.github/workflows/ @srnhll88
+.github/CODEOWNERS @srnhll88
+.github/dependabot.yml @srnhll88
+.github/pull_request_template.md @srnhll88
+
+# AI-agent and deterministic audit surfaces
+AGENTS.md @srnhll88
+CLAUDE.md @srnhll88
+.cursorrules @srnhll88
+.agents/ @srnhll88
+.claude/ @srnhll88
+
+# Local-first data, sync, and backend policy surfaces
+database/ @srnhll88
+supabase/ @srnhll88
+config/supabase.ts @srnhll88
+
+# Product, UI, localization, and tests
+features/ @srnhll88
+auth/ @srnhll88
+notifications/ @srnhll88
+design-system-v2/ @srnhll88
+localization/ @srnhll88
+__tests__/ @srnhll88
+.maestro/ @srnhll88
+
+# Release and community health
+package.json @srnhll88
+package-lock.json @srnhll88
+release-please-config.json @srnhll88
+.release-please-manifest.json @srnhll88
+CHANGELOG.md @srnhll88
+SECURITY.md @srnhll88
+CONTRIBUTING.md @srnhll88
+CODE_OF_CONDUCT.md @srnhll88

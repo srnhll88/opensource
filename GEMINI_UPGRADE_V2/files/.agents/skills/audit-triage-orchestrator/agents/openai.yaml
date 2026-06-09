@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audit Triage Orchestrator"
+  short_description: "Audit Triage Orchestrator"
+  default_prompt: "Use $audit-triage-orchestrator after readiness or audit runs to merge the selected audit outputs into one blocker-ordered remediation queue."

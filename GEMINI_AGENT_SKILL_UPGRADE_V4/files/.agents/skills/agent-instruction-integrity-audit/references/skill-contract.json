@@ -1,0 +1,105 @@
+{
+  "skillId": "agent-instruction-integrity-audit",
+  "title": "Agent Instruction Integrity Audit",
+  "kind": "scanner",
+  "summary": "Meta-governance scanner for AI instruction integrity.",
+  "skillContractVersion": "2.6.0",
+  "suiteContractVersion": "2026-06-v9",
+  "description": "Audit AI-agent instructions, generated Claude wrappers, cross-agent rule drift, stale paths, and contradictory repo guidance.",
+  "primaryScript": ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js --root . --output=.tmp/agent-instruction-integrity-audit.json",
+  "patchCommand": "node .agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js --root . --changed-files-file=.tmp/changed-files.txt --output=.tmp/agent-instruction-integrity-audit-patch.json",
+  "advancedCommand": "node .agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js --root . --fail-on=warn --suppressions=.audit-suppressions.json --strict-suppressions=true --output=.tmp/agent-instruction-integrity-audit-strict.json",
+  "whenToUse": [
+    "the related repo surface changed",
+    "pre-release or pre-merge governance check",
+    "follow-up from another audit"
+  ],
+  "inputs": [
+    "repo files",
+    "optional changed-files scope",
+    "optional governed suppression ledger"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata"
+  ],
+  "followUpSkills": [
+    "docs-contract-audit",
+    "audit-triage-orchestrator",
+    "release-governance-audit"
+  ],
+  "readFirst": [
+    {
+      "path": "AGENTS.md",
+      "reason": "cross-agent contract"
+    },
+    {
+      "path": "CLAUDE.md",
+      "reason": "Claude-specific operating rules"
+    },
+    {
+      "path": ".agents/skills/AGENTS.md",
+      "reason": "skills suite contract"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "AGENTS.md",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "CLAUDE.md",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": ".agents/skills/**",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": ".claude/**",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": ".github/**",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": ".cursorrules",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "regenerate Claude skills with the _tools generator",
+    "grep for stale generator path and absent legacy paths",
+    "confirm root and GitHub rules agree on locales and local-first invariants"
+  ],
+  "falsePositiveGuards": [
+    "ignore build outputs unless explicitly audited",
+    "verify paths exist in the real repository",
+    "prefer canonical source files over generated mirrors unless the generated mirror is the audited target"
+  ],
+  "triageQuestions": [
+    "which source of truth owns this finding?",
+    "does a generator need to be rerun?",
+    "is a governed suppression justified and time-limited?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/agent-instruction-integrity-audit/README.md",
+    "skillPath": ".agents/skills/agent-instruction-integrity-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/agent-instruction-integrity-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#agent-instruction-integrity-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

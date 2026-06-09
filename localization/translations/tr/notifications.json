@@ -1,0 +1,122 @@
+{
+  "title": "Bildirimler",
+  "settings": {
+    "title": "Bildirim Ayarları",
+    "globalToggle": "Bildirimleri Etkinleştir",
+    "globalDescription": "Bu uygulamadan bildirim al",
+    "sound": "Ses",
+    "vibration": "Titreşim",
+    "quietHours": "Sessiz Saatler",
+    "quietHoursDescription": "Belirli saatlerde bildirimleri sessize al",
+    "quietHoursStart": "Başlangıç Saati",
+    "quietHoursEnd": "Bitiş Saati",
+    "allowUrgent": "Acil Bildirimlere İzin Ver",
+    "allowUrgentDescription": "Sessiz saatlerde yüksek öncelikli bildirimlere izin ver",
+    "categories": "Kategoriler",
+    "resetDefaults": "Varsayılanlara Sıfırla",
+    "resetConfirm": "Bildirim ayarlarını sıfırlamak istediğinize emin misiniz?"
+  },
+  "permissions": {
+    "title": "Bildirim İzinleri",
+    "granted": "Bildirimler etkinleştirildi",
+    "denied": "Bildirimler devre dışı bırakıldı",
+    "undetermined": "Bildirim izni ayarlanmadı",
+    "request": "Bildirimleri Etkinleştir",
+    "requestDescription": "Hatırlatıcıları ve güncellemeleri almak için bildirimlere izin ver",
+    "openSettings": "Ayarları Aç",
+    "openSettingsDescription": "Cihaz ayarlarınızdan bildirimleri etkinleştirin"
+  },
+  "center": {
+    "title": "Bildirim Merkezi",
+    "empty": "Bildirim yok",
+    "emptyDescription": "Her şeyi okudunuz!",
+    "markAllRead": "Tümünü Okundu Olarak İşaretle",
+    "clearAll": "Tümünü Temizle",
+    "clearConfirm": "Tüm bildirimler temizlensin mi?",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "older": "Daha Eski",
+    "unread": "Okunmamış",
+    "all": "Tümü"
+  },
+  "analytics": {
+    "title": "Bildirim Analitiği",
+    "overview": "Genel Bakış",
+    "delivery": "Gönderim",
+    "engagement": "Etkileşim",
+    "totalSent": "Toplam Gönderilen",
+    "totalDelivered": "Toplam İletilen",
+    "totalInteracted": "Toplam Etkileşim",
+    "totalDismissed": "Toplam Kapatılan",
+    "deliveryRate": "İletim Oranı",
+    "interactionRate": "Etkileşim Oranı",
+    "dismissalRate": "Kapatma Oranı",
+    "byCategory": "Kategoriye Göre",
+    "byPriority": "Önceliğe Göre",
+    "trends": "Trendler",
+    "last7Days": "Son 7 Gün",
+    "last30Days": "Son 30 Gün",
+    "peakHours": "En Yoğun Etkileşim Saatleri",
+    "export": "Veriyi Dışa Aktar",
+    "reset": "Analitikleri Sıfırla",
+    "resetConfirm": "Tüm analitik verileri sıfırlansın mı? Bu işlem geri alınamaz.",
+    "noData": "Henüz analitik veri yok",
+    "noDataDescription": "Bildirim aldıkça analitikler burada görünecektir"
+  },
+  "channels": {
+    "default": "Varsayılan Bildirimler",
+    "highPriority": "Yüksek Öncelikli",
+    "reminders": "Hatırlatıcılar",
+    "messages": "Mesajlar",
+    "updates": "Güncellemeler",
+    "silent": "Sessiz",
+    "tasks": "Görevler"
+  },
+  "errors": {
+    "sendFailed": "Bildirim gönderilemedi",
+    "scheduleFailed": "Bildirim planlanamadı",
+    "permissionRequired": "Bildirim izni gerekiyor",
+    "rateLimited": "Çok fazla bildirim, lütfen bekleyin",
+    "quietHoursActive": "Sessiz saatlerde bildirimler duraklatıldı"
+  },
+  "common": {
+    "tapToView": "Görüntülemek için dokunun",
+    "tapToOpen": "Açmak için dokunun",
+    "viewDetails": "Detayları görüntüle",
+    "dismiss": "Kapat",
+    "snooze": "Ertele",
+    "markDone": "Tamamlandı olarak işaretle"
+  },
+  "tasks": {
+    "label": "Görev Hatırlatıcıları",
+    "description": "Gecikmiş görevler ve yaklaşan teslim tarihleri için uyarılar alın",
+    "due": {
+      "title": "📋 Görev Zamanı Yaklaşıyor",
+      "body": "{{taskName}} görevinin teslim tarihi: {{dueTime}}"
+    },
+    "completed": {
+      "title": "✅ Görev Tamamlandı",
+      "body": "Tebrikler! \"{{taskName}}\" görevini tamamladınız"
+    },
+    "overdue": {
+      "title": "⚠️ Gecikmiş Görev",
+      "body": "{{taskName}} görevinin süresi {{timeAgo}} önce doldu"
+    }
+  },
+  "system": {
+    "label": "Sistem Bildirimleri",
+    "description": "Senkronizasyon durumu, veritabanı değişiklikleri ve sistem bakımı hakkında güncellemeler alın",
+    "syncComplete": {
+      "title": "Senkronizasyon Tamamlandı",
+      "body": "Verileriniz başarıyla senkronize edildi"
+    },
+    "updateAvailable": {
+      "title": "Güncelleme Mevcut",
+      "body": "Uygulamanın yeni bir sürümü mevcut"
+    },
+    "welcomeBack": {
+      "title": "Tekrar Hoş Geldiniz!",
+      "body": "Sizi özledik. İşte kaçırdıklarınız."
+    }
+  }
+}

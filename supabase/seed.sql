@@ -1,0 +1,2 @@
+-- Intentionally empty.
+-- Add deterministic local seed data here only after remote/local reconciliation.

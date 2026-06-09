@@ -1,0 +1,87 @@
+{
+  "skillId": "bundle-and-asset-audit",
+  "title": "Bundle & Asset Audit",
+  "kind": "scanner",
+  "summary": "Statically audits media asset sizes, performance budgets, and metro.config configurations for loading efficiency.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit static assets, media files, and metro configuration settings to check sizes, image rendering wrappers, and budget compliance.",
+  "primaryScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js --output=.tmp/bundle-asset/tasks.json",
+  "patchCommand": "node .agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/bundle-asset/tasks-patch.json",
+  "advancedCommand": "node .agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js --fail-on=warn --output=.tmp/bundle-asset/tasks-strict.json",
+  "whenToUse": [
+    "a patch adds or replaces image/video assets under assets/",
+    "metro.config.js properties or resolve features are changed",
+    "analyzing size regressions or loading speed optimization tasks"
+  ],
+  "inputs": [
+    "asset folder (assets/**)",
+    "budgets definition (perf-budgets.json)",
+    "metro configuration (metro.config.js)",
+    "optional suppression ledger for governed exceptions"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+    "optional fix-plan JSON for safe configurations",
+    "optional suppression ledger JSON when governed suppressions are enabled"
+  ],
+  "followUpSkills": [
+    "performance-audit",
+    "audit-triage-orchestrator",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": "metro.config.js",
+      "reason": "configuration for source extensions and bundler plugins"
+    },
+    {
+      "path": "perf-budgets.json",
+      "reason": "maximum bundle size configuration thresholds"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "metro.config.js",
+      "reason": "metro resolution configurations",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "perf-budgets.json",
+      "reason": "budget limits defined for the app",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "assets/icon.png",
+      "reason": "main application launcher icon asset",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "generate a production JS bundle output using expo export to verify real sizing",
+    "verify asset files resolve correctly inside dynamic layout paths"
+  ],
+  "falsePositiveGuards": [
+    "ignore large image files that are marked for dev-only mock usage or cataloging",
+    "ignore budget warnings during local test runs if configured to bypass checks"
+  ],
+  "triageQuestions": [
+    "did the commit introduce heavy uncompressed PNG or JPEG files?",
+    "does client code import the basic react-native Image component directly?",
+    "does metro.config.js override asset extensions correctly?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/bundle-and-asset-audit/README.md",
+    "skillPath": ".agents/skills/bundle-and-asset-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/bundle-and-asset-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#bundle-and-asset-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

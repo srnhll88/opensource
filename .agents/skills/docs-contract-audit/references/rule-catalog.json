@@ -1,0 +1,53 @@
+{
+  "skillId": "docs-contract-audit",
+  "ruleCount": 4,
+  "scripts": [
+    ".agents/skills/docs-contract-audit/scripts/run_docs_contract_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "DOC-CON-001",
+      "severity": "error",
+      "category": "commands",
+      "message": "Documented npm script does not exist in package.json.",
+      "remediation": "Fix the docs or add the script.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/docs-contract-audit/scripts/run_docs_contract_audit.js",
+      "line": 29
+    },
+    {
+      "ruleId": "DOC-CON-002",
+      "severity": "warn",
+      "category": "paths",
+      "message": "Docs reference a repo path that does not exist.",
+      "remediation": "Update the path or mark it explicitly absent.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/docs-contract-audit/scripts/run_docs_contract_audit.js",
+      "line": 30
+    },
+    {
+      "ruleId": "DOC-CON-003",
+      "severity": "error",
+      "category": "architecture",
+      "message": "Docs conflict with canonical local-first architecture rules.",
+      "remediation": "Align docs with PowerSync/local SQLite as the app data path.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/docs-contract-audit/scripts/run_docs_contract_audit.js",
+      "line": 31
+    },
+    {
+      "ruleId": "DOC-CON-004",
+      "severity": "warn",
+      "category": "freshness",
+      "message": "Important generated docs may need regeneration after schema or command changes.",
+      "remediation": "Run docs generation/verification and update committed docs.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/docs-contract-audit/scripts/run_docs_contract_audit.js",
+      "line": 32
+    }
+  ]
+}

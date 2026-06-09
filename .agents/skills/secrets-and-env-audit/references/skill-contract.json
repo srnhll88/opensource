@@ -1,0 +1,86 @@
+{
+  "skillId": "secrets-and-env-audit",
+  "title": "Secrets & Env Audit",
+  "kind": "scanner",
+  "summary": "Static code scanner for environment variable leaks, client-side secret exposure, and committed configuration secrets.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit codebase for exposed environment variables, client-side secret leaks, service role keys, and committed secret configuration files.",
+  "primaryScript": ".agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js --feature=tasks --output=.tmp/secrets-audit/tasks.json",
+  "patchCommand": "node .agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/secrets-audit/tasks-patch.json",
+  "advancedCommand": "node .agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js --fail-on=warn --output=.tmp/secrets-audit/tasks-strict.json",
+  "whenToUse": [
+    "a patch adds or modifies environment variable usage (process.env)",
+    "API keys, credentials, or remote endpoints are updated",
+    "configuring client-side integration helpers (such as Supabase credentials)"
+  ],
+  "inputs": [
+    "codebase files (JS, TS, TSX, JSX)",
+    "env files (.env, .env.example, .env.local)",
+    "optional suppression ledger for governed exceptions"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+    "optional fix-plan JSON for safe configurations",
+    "optional suppression ledger JSON when governed suppressions are enabled"
+  ],
+  "followUpSkills": [
+    "expo-config-audit",
+    "audit-triage-orchestrator",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": ".env.example",
+      "reason": "environment variables baseline example"
+    },
+    {
+      "path": "config/supabase.ts",
+      "reason": "Supabase integration client credentials"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": ".env.example",
+      "reason": "environment template documentation",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "config/supabase.ts",
+      "reason": "Supabase client credentials mapping",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "database/connector.ts",
+      "reason": "replication remote credentials mapping",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm the Supabase Client uses the public anonymous key (EXPO_PUBLIC_SUPABASE_ANON_KEY) instead of the service role key",
+    "verify the compiled JS build bundle does not leak private credentials"
+  ],
+  "falsePositiveGuards": [
+    "public keys containing EXPO_PUBLIC_ prefix are expected to be compiled client-side",
+    "ignore local test credentials or stub keys if explicitly marked inside test or mock files"
+  ],
+  "triageQuestions": [
+    "did the patch access a backend secret using process.env on client-side code?",
+    "does client code contain any hardcoded service role API keys?",
+    "is the local .env file listed in .gitignore and not committed to git?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/secrets-and-env-audit/README.md",
+    "skillPath": ".agents/skills/secrets-and-env-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/secrets-and-env-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#secrets-and-env-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

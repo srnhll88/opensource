@@ -1,0 +1,122 @@
+{
+  "title": "Notifications",
+  "settings": {
+    "title": "Paramètres de notification",
+    "globalToggle": "Activer les notifications",
+    "globalDescription": "Recevoir des notifications de cette application",
+    "sound": "Son",
+    "vibration": "Vibration",
+    "quietHours": "Heures silencieuses",
+    "quietHoursDescription": "Désactiver les notifications pendant certaines heures",
+    "quietHoursStart": "Heure de début",
+    "quietHoursEnd": "Heure de fin",
+    "allowUrgent": "Autoriser les urgentes",
+    "allowUrgentDescription": "Autoriser les notifications prioritaires pendant les heures silencieuses",
+    "categories": "Catégories",
+    "resetDefaults": "Réinitialiser par défaut",
+    "resetConfirm": "Voulez-vous vraiment réinitialiser les paramètres de notification ?"
+  },
+  "permissions": {
+    "title": "Autorisations de notification",
+    "granted": "Les notifications sont activées",
+    "denied": "Les notifications sont désactivées",
+    "undetermined": "Autorisation de notification non définie",
+    "request": "Activer les notifications",
+    "requestDescription": "Autorisez les notifications pour recevoir des rappels et des mises à jour",
+    "openSettings": "Ouvrir les paramètres",
+    "openSettingsDescription": "Activez les notifications dans les paramètres de votre appareil"
+  },
+  "center": {
+    "title": "Centre de notifications",
+    "empty": "Aucune notification",
+    "emptyDescription": "Vous êtes à jour !",
+    "markAllRead": "Tout marquer comme lu",
+    "clearAll": "Tout effacer",
+    "clearConfirm": "Effacer toutes les notifications ?",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "older": "Plus anciennes",
+    "unread": "Non lues",
+    "all": "Toutes"
+  },
+  "analytics": {
+    "title": "Analyse des notifications",
+    "overview": "Aperçu",
+    "delivery": "Livraison",
+    "engagement": "Engagement",
+    "totalSent": "Total envoyées",
+    "totalDelivered": "Total livrées",
+    "totalInteracted": "Total interactions",
+    "totalDismissed": "Total ignorées",
+    "deliveryRate": "Taux de livraison",
+    "interactionRate": "Taux d'interaction",
+    "dismissalRate": "Taux de rejet",
+    "byCategory": "Par catégorie",
+    "byPriority": "Par priorité",
+    "trends": "Tendances",
+    "last7Days": "7 derniers jours",
+    "last30Days": "30 derniers jours",
+    "peakHours": "Heures de pointe d'engagement",
+    "export": "Exporter les données",
+    "reset": "Réinitialiser l'analyse",
+    "resetConfirm": "Réinitialiser toutes les données d'analyse ? Cette action est irréversible.",
+    "noData": "Aucune donnée d'analyse pour le moment",
+    "noDataDescription": "Les analyses apparaîtront à mesure que vous recevez des notifications"
+  },
+  "channels": {
+    "default": "Notifications par défaut",
+    "highPriority": "Priorité élevée",
+    "reminders": "Rappels",
+    "messages": "Messages",
+    "updates": "Mises à jour",
+    "silent": "Silencieux",
+    "tasks": "Tâches"
+  },
+  "errors": {
+    "sendFailed": "Échec de l'envoi de la notification",
+    "scheduleFailed": "Échec de la planification de la notification",
+    "permissionRequired": "Autorisation de notification requise",
+    "rateLimited": "Trop de notifications, veuillez patienter",
+    "quietHoursActive": "Les notifications sont en pause pendant les heures silencieuses"
+  },
+  "common": {
+    "tapToView": "Appuyez pour voir",
+    "tapToOpen": "Appuyez pour ouvrir",
+    "viewDetails": "Voir les détails",
+    "dismiss": "Ignorer",
+    "snooze": "Reporter",
+    "markDone": "Marquer comme terminé"
+  },
+  "tasks": {
+    "label": "Rappels de tâches",
+    "description": "Recevez des alertes pour les tâches en retard et les échéances à venir",
+    "due": {
+      "title": "📋 Tâche à échéance proche",
+      "body": "{{taskName}} arrive à échéance {{dueTime}}"
+    },
+    "completed": {
+      "title": "✅ Tâche terminée",
+      "body": "Bravo ! Vous avez terminé « {{taskName}} »"
+    },
+    "overdue": {
+      "title": "⚠️ Tâche en retard",
+      "body": "{{taskName}} était due il y a {{timeAgo}}"
+    }
+  },
+  "system": {
+    "label": "Notifications système",
+    "description": "Recevez des mises à jour sur l'état de synchronisation, les changements de base de données et la maintenance du système",
+    "syncComplete": {
+      "title": "Synchronisation terminée",
+      "body": "Vos données ont été synchronisées avec succès"
+    },
+    "updateAvailable": {
+      "title": "Mise à jour disponible",
+      "body": "Une nouvelle version de l'application est disponible"
+    },
+    "welcomeBack": {
+      "title": "Bon retour !",
+      "body": "Vous nous avez manqué. Voici ce que vous avez manqué."
+    }
+  }
+}

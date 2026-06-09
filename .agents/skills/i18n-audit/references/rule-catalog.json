@@ -1,0 +1,130 @@
+{
+  "skillId": "i18n-audit",
+  "ruleCount": 11,
+  "scripts": [
+    ".agents/skills/i18n-audit/scripts/run_i18n_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "I18N-ALERT-001",
+      "severity": "error",
+      "category": "hardcoded-alert",
+      "message": "Hardcoded alert copy detected.",
+      "remediation": "Translate alert title and body through the i18n layer.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 213
+    },
+    {
+      "ruleId": "I18N-FMT-001",
+      "severity": "warn",
+      "category": "raw-locale-formatting",
+      "message": "Raw locale formatting helper detected outside the shared localization layer.",
+      "remediation": "Use shared localization formatters so formatting policy stays consistent.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 290
+    },
+    {
+      "ruleId": "I18N-HOOK-001",
+      "severity": "warn",
+      "category": "unused-i18n-hook",
+      "message": "useTranslation appears imported but translation calls were not found.",
+      "remediation": "Remove unused translation hook imports or switch user-facing copy to t(...).",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 225
+    },
+    {
+      "ruleId": "I18N-KEY-001",
+      "severity": "error",
+      "category": "missing-key",
+      "message": "Translation key ${key} was not found in base locale namespace ${namespace}.",
+      "remediation": "Add the key to the base locale or correct the namespace/key usage.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 238
+    },
+    {
+      "ruleId": "I18N-KEY-002",
+      "severity": "warn",
+      "category": "fallback-copy",
+      "message": "Translation call falls back to inline copy.",
+      "remediation": "Move fallback copy into locale files and keep translation calls keyed.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 260
+    },
+    {
+      "ruleId": "I18N-KEY-003",
+      "severity": "warn",
+      "category": "dynamic-key",
+      "message": "Dynamic translation key usage reduces static validation coverage.",
+      "remediation": "Prefer explicit namespace keys or maintain an audited dynamic key map.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 277
+    },
+    {
+      "ruleId": "I18N-LOCALE-001",
+      "severity": "error",
+      "category": "locale-parity",
+      "message": "Locale ${locale} is missing namespace ${namespace}.json.",
+      "remediation": "Add the missing namespace file for the locale.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 330
+    },
+    {
+      "ruleId": "I18N-LOCALE-002",
+      "severity": "warn",
+      "category": "locale-parity",
+      "message": "Locale ${locale} is missing ${missingKeys.length} key(s) in ${namespace}.json.",
+      "remediation": "Backfill locale keys so user-visible copy stays consistent across locales.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 346
+    },
+    {
+      "ruleId": "I18N-PROP-001",
+      "severity": "warn",
+      "category": "hardcoded-prop",
+      "message": "Hardcoded ${propName} prop detected.",
+      "remediation": "Use translated copy for user-facing props and keep placeholders in locale files.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 200
+    },
+    {
+      "ruleId": "I18N-PSEUDO-001",
+      "severity": "warn",
+      "category": "locale-governance",
+      "message": "Pseudo locale was not found.",
+      "remediation": "Consider adding a pseudo locale for layout and truncation validation.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 362
+    },
+    {
+      "ruleId": "I18N-TEXT-001",
+      "severity": "error",
+      "category": "hardcoded-copy",
+      "message": "Hardcoded visible text detected inside <Text>.",
+      "remediation": "Move user-facing copy into the locale catalog and render it through t(...).",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "line": 178
+    }
+  ]
+}

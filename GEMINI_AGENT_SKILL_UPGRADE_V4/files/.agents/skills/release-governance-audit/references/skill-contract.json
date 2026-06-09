@@ -1,0 +1,105 @@
+{
+  "skillId": "release-governance-audit",
+  "title": "Release Governance Audit",
+  "kind": "scanner",
+  "summary": "Release, ownership, dependency update, and community-health governance scanner.",
+  "skillContractVersion": "2.6.0",
+  "suiteContractVersion": "2026-06-v9",
+  "description": "Audit repository release automation, CODEOWNERS, dependency update policy, changelog freshness, and community-health files.",
+  "primaryScript": ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/release-governance-audit/scripts/run_release_governance_audit.js --root . --output=.tmp/release-governance-audit.json",
+  "patchCommand": "node .agents/skills/release-governance-audit/scripts/run_release_governance_audit.js --root . --changed-files-file=.tmp/changed-files.txt --output=.tmp/release-governance-audit-patch.json",
+  "advancedCommand": "node .agents/skills/release-governance-audit/scripts/run_release_governance_audit.js --root . --fail-on=warn --suppressions=.audit-suppressions.json --strict-suppressions=true --output=.tmp/release-governance-audit-strict.json",
+  "whenToUse": [
+    "the related repo surface changed",
+    "pre-release or pre-merge governance check",
+    "follow-up from another audit"
+  ],
+  "inputs": [
+    "repo files",
+    "optional changed-files scope",
+    "optional governed suppression ledger"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata"
+  ],
+  "followUpSkills": [
+    "ci-workflow-audit",
+    "dependency-health-audit",
+    "secrets-and-env-audit"
+  ],
+  "readFirst": [
+    {
+      "path": "AGENTS.md",
+      "reason": "cross-agent contract"
+    },
+    {
+      "path": "CLAUDE.md",
+      "reason": "Claude-specific operating rules"
+    },
+    {
+      "path": ".agents/skills/AGENTS.md",
+      "reason": "skills suite contract"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": ".github/**",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "release-please-config.json",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": ".release-please-manifest.json",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "CHANGELOG.md",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "CODEOWNERS",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "README.md",
+      "reason": "skill hotspot",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm CODEOWNERS resolves to active maintainers",
+    "confirm release-please workflow exists and can open releases",
+    "confirm dependency update cadence is acceptable"
+  ],
+  "falsePositiveGuards": [
+    "ignore build outputs unless explicitly audited",
+    "verify paths exist in the real repository",
+    "prefer canonical source files over generated mirrors unless the generated mirror is the audited target"
+  ],
+  "triageQuestions": [
+    "which source of truth owns this finding?",
+    "does a generator need to be rerun?",
+    "is a governed suppression justified and time-limited?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/release-governance-audit/README.md",
+    "skillPath": ".agents/skills/release-governance-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/release-governance-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#release-governance-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

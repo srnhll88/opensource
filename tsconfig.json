@@ -1,0 +1,59 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    /* ── Language & Environment ── */
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM"],
+    "jsx": "react-native",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+
+    /* ── Strict Mode ── */
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+
+    /* ── Additional Checks ── */
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+
+    /* ── Emit ── */
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "noEmit": true,
+    "incremental": true,
+
+    /* ── Path Aliases ── */
+    "baseUrl": ".",
+    "paths": {
+      "@design-system/*": ["./design-system-v2/*"],
+      "@database/*": ["./database/*"],
+      "@auth/*": ["./auth/*"],
+      "@notifications/*": ["./notifications/*"],
+      "@localization/*": ["./localization/*"],
+      "@config/*": ["./config/*"],
+      "@shared/*": ["./shared/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.d.ts", "expo-env.d.ts"],
+  "exclude": [
+    "node_modules",
+    "coverage",
+    "dist",
+    ".expo",
+    "scripts",
+    "supabase",
+    ".agents",
+    "__tests__"
+  ]
+}

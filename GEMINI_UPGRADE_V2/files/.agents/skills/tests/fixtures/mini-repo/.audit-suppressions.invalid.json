@@ -1,0 +1,14 @@
+{
+  "audits": {
+    "data-integrity-audit": {
+      "entries": [
+        {
+          "ruleId": "DATA-PARSEINT-001",
+          "file": "features/fixture/services/data.ts",
+          "scope": "features/fixture",
+          "reason": "missing owner and expiry on purpose"
+        }
+      ]
+    }
+  }
+}

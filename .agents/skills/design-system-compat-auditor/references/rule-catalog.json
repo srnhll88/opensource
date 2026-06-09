@@ -1,0 +1,306 @@
+{
+  "skillId": "design-system-compat-auditor",
+  "ruleCount": 27,
+  "scripts": [
+    ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "DS-FORM-001",
+      "severity": "error",
+      "category": "forms",
+      "message": "App code imports forms from a deep design-system-v2/forms path instead of the public barrel.",
+      "remediation": "Import form primitives from design-system-v2/forms so legacy wrappers and canonical exports stay centralized.",
+      "confidence": "high",
+      "supportsFix": true,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 199
+    },
+    {
+      "ruleId": "DS-IMPORT-001",
+      "severity": "error",
+      "category": "imports",
+      "message": "${decision.family} is imported from a non-canonical design-system-v2 path.",
+      "remediation": "Use the canonical path ${canonical} or the relevant public barrel instead of ${nonCanonical}.",
+      "confidence": "high",
+      "supportsFix": true,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 239
+    },
+    {
+      "ruleId": "DS-IMPORT-002",
+      "severity": "warn",
+      "category": "imports",
+      "message": "Screen is imported from the direct file path instead of the screen barrel.",
+      "remediation": "Import { Screen } from design-system-v2/components/screen so screen-system exports stay stable across refactors.",
+      "confidence": "high",
+      "supportsFix": true,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 211
+    },
+    {
+      "ruleId": "DS-LAYOUT-001",
+      "severity": "warn",
+      "category": "layout",
+      "message": "Literal spacing value detected (${match[1]}).",
+      "remediation": "Use spacing tokens or shared layout helpers instead of raw numeric spacing.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 426
+    },
+    {
+      "ruleId": "DS-LAYOUT-002",
+      "severity": "warn",
+      "category": "layout",
+      "message": "Literal borderRadius detected (${match[1]}).",
+      "remediation": "Use radius tokens rather than raw borderRadius literals.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 438
+    },
+    {
+      "ruleId": "DS-LAYOUT-003",
+      "severity": "error",
+      "category": "layout",
+      "message": "Ad hoc shadow or elevation styling detected.",
+      "remediation": "Use approved elevation tokens or shared surface components instead of per-file shadow definitions.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 448
+    },
+    {
+      "ruleId": "DS-LAYOUT-004",
+      "severity": "warn",
+      "category": "layout",
+      "message": "Absolute positioning with hard-coded offsets detected.",
+      "remediation": "Prefer shared layout primitives or document the exception where overlap is intentional.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 457
+    },
+    {
+      "ruleId": "DS-LAYOUT-005",
+      "severity": "warn",
+      "category": "layout",
+      "message": "Hard-coded zIndex detected (${match[1]}).",
+      "remediation": "Use layering tokens or document the stacking exception explicitly.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 468
+    },
+    {
+      "ruleId": "DS-MOTION-001",
+      "severity": "warn",
+      "category": "motion",
+      "message": "Hard-coded animation duration detected.",
+      "remediation": "Use motion tokens so reduced-motion behavior and timing stay coherent.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 532
+    },
+    {
+      "ruleId": "DS-RESP-001",
+      "severity": "warn",
+      "category": "responsive",
+      "message": "Ad hoc window-width breakpoint logic detected.",
+      "remediation": "Prefer shared responsive helpers or design-system breakpoint utilities.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 505
+    },
+    {
+      "ruleId": "DS-RESP-002",
+      "severity": "warn",
+      "category": "responsive",
+      "message": "Direct numeric breakpoint comparison with useWindowDimensions detected.",
+      "remediation": "Prefer named responsive helpers instead of literal breakpoint math in feature UI.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 514
+    },
+    {
+      "ruleId": "DS-RESP-003",
+      "severity": "warn",
+      "category": "responsive",
+      "message": "Direct PixelRatio usage detected.",
+      "remediation": "Prefer design-system sizing primitives over ad hoc pixel-ratio calculations.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 523
+    },
+    {
+      "ruleId": "DS-SHELL-001",
+      "severity": "error",
+      "category": "shell",
+      "message": "Route-level screen file does not appear to use a shared template or the canonical Screen shell.",
+      "remediation": "Move the screen onto shared/templates where it matches an existing shell, or use design-system-v2/components/screen for canonical Screen composition.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 284
+    },
+    {
+      "ruleId": "DS-SHELL-002",
+      "severity": "error",
+      "category": "shell",
+      "message": "SafeView is legacy compatibility only and should not be used for app screens.",
+      "remediation": "Use shared/templates for standard screens or design-system-v2/components/screen for canonical Screen-based layouts.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 262
+    },
+    {
+      "ruleId": "DS-SHELL-003",
+      "severity": "error",
+      "category": "shell",
+      "message": "SafeFrame is a low-level legacy compatibility wrapper and should not be used for route-level app screens.",
+      "remediation": "Migrate to shared/templates or the canonical Screen component.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 273
+    },
+    {
+      "ruleId": "DS-SHELL-005",
+      "severity": "warn",
+      "category": "shell",
+      "message": "Screen usage appears without an explicit preset.",
+      "remediation": "Set a Screen preset so shell behavior stays reviewable and migration-safe.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 295
+    },
+    {
+      "ruleId": "DS-SHELL-006",
+      "severity": "warn",
+      "category": "shell",
+      "message": "Screen usage appears without testID.",
+      "remediation": "Add a stable testID to route-level Screen usage so regression coverage and analytics hooks stay consistent.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 304
+    },
+    {
+      "ruleId": "DS-TEMPLATE-003",
+      "severity": "warn",
+      "category": "templates",
+      "message": "${baseName} is documented as templated in ${feature}/SCREEN_MIGRATION.md but the file does not import shared/templates.",
+      "remediation": "Confirm whether the migration doc is stale or the screen regressed away from the shared template layer.",
+      "confidence": "low",
+      "supportsFix": true,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 315
+    },
+    {
+      "ruleId": "DS-TEMPLATE-004",
+      "severity": "warn",
+      "category": "templates",
+      "message": "Shared template is imported from a deep file path instead of the shared/templates barrel.",
+      "remediation": "Import templates from shared/templates to preserve the public screen-template surface.",
+      "confidence": "high",
+      "supportsFix": true,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 223
+    },
+    {
+      "ruleId": "DS-THEME-001",
+      "severity": "error",
+      "category": "theme",
+      "message": "Raw color literal detected in a style object.",
+      "remediation": "Use design-system-v2 theme or token values instead of raw color literals.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 355
+    },
+    {
+      "ruleId": "DS-THEME-004",
+      "severity": "warn",
+      "category": "theme",
+      "message": "Raw color literal detected in JSX props.",
+      "remediation": "Route color props through shared theme helpers or design-system tokens.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 370
+    },
+    {
+      "ruleId": "DS-THEME-005",
+      "severity": "warn",
+      "category": "theme",
+      "message": "Direct react-native useColorScheme usage detected in app code.",
+      "remediation": "Use the design-system theme provider or color-scheme utilities instead of wiring theme state ad hoc.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 383
+    },
+    {
+      "ruleId": "DS-TYPE-001",
+      "severity": "error",
+      "category": "typography",
+      "message": "Raw fontFamily literal detected.",
+      "remediation": "Use typography tokens or shared text variants instead of hard-coded font families.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 393
+    },
+    {
+      "ruleId": "DS-TYPE-002",
+      "severity": "error",
+      "category": "typography",
+      "message": "Raw ${prop} literal detected (${match[2]}).",
+      "remediation": "Use typography tokens or shared text variants instead of raw typography values.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 414
+    },
+    {
+      "ruleId": "DS-UX-002",
+      "severity": "error",
+      "category": "ux",
+      "message": "Direct React Native Alert.alert usage detected.",
+      "remediation": "Use the shared alert wrapper or the design-system notification surface so UX behavior stays consistent.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 478
+    },
+    {
+      "ruleId": "DS-UX-003",
+      "severity": "warn",
+      "category": "ux",
+      "message": "Direct expo-haptics import detected.",
+      "remediation": "Use the shared haptics wrapper instead of calling expo-haptics directly from feature UI.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 487
+    },
+    {
+      "ruleId": "DS-UX-004",
+      "severity": "error",
+      "category": "ux",
+      "message": "Legacy Touchable component detected in app UI.",
+      "remediation": "Use Pressable or approved design-system interactive primitives instead of legacy Touchable components.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "line": 496
+    }
+  ]
+}

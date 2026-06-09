@@ -1,0 +1,64 @@
+{
+  "skillId": "privacy-rls-storage-audit",
+  "ruleCount": 5,
+  "scripts": [
+    ".agents/skills/privacy-rls-storage-audit/scripts/run_privacy_rls_storage_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "PRV-RLS-001",
+      "severity": "error",
+      "category": "rls",
+      "message": "Supabase table is created without nearby row level security enablement.",
+      "remediation": "Enable RLS and add least-privilege policies for every app table.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/privacy-rls-storage-audit/scripts/run_privacy_rls_storage_audit.js",
+      "line": 22
+    },
+    {
+      "ruleId": "PRV-RLS-002",
+      "severity": "error",
+      "category": "rls",
+      "message": "RLS policy contains broad true/using true condition.",
+      "remediation": "Restrict policies to auth.uid(), ownership, team membership, or explicit service boundary.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/privacy-rls-storage-audit/scripts/run_privacy_rls_storage_audit.js",
+      "line": 23
+    },
+    {
+      "ruleId": "PRV-RLS-003",
+      "severity": "error",
+      "category": "secrets",
+      "message": "Service role or privileged Supabase key appears in client-reachable code.",
+      "remediation": "Move service-role operations to Supabase edge functions or CI secrets.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/privacy-rls-storage-audit/scripts/run_privacy_rls_storage_audit.js",
+      "line": 24
+    },
+    {
+      "ruleId": "PRV-RLS-004",
+      "severity": "warn",
+      "category": "storage",
+      "message": "Storage bucket appears public or unrestricted.",
+      "remediation": "Use private buckets plus signed URLs unless public access is intentionally documented.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/privacy-rls-storage-audit/scripts/run_privacy_rls_storage_audit.js",
+      "line": 25
+    },
+    {
+      "ruleId": "PRV-RLS-005",
+      "severity": "warn",
+      "category": "pii",
+      "message": "Potential PII logging or analytics event detected.",
+      "remediation": "Redact email/token/session/user payloads before logging or sending analytics.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/privacy-rls-storage-audit/scripts/run_privacy_rls_storage_audit.js",
+      "line": 26
+    }
+  ]
+}

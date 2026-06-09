@@ -1,0 +1,100 @@
+{
+  "skillId": "feature-ship-readiness",
+  "title": "Feature Ship Readiness",
+  "kind": "readiness-gate",
+  "summary": "Front-door readiness gate that decides what to run next and what is still missing before merge.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "check feature wiring, registry presence, schema and sync signals, test coverage expectations, and the minimum audit set required before merge. use first in a feature review to decide which deeper skills must run and what blockers remain.",
+  "primaryScript": ".agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js --feature=tasks --output=.tmp/readiness/tasks",
+  "patchCommand": "node .agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js --feature=tasks --run-audits --run-sync-audit --changed-files-file=.tmp/changed-files.txt --audit-work-dir=.tmp/readiness/tasks-audits --output=.tmp/readiness/tasks-patch",
+  "advancedCommand": "node .agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js --feature-dir=features/tasks --run-sync-audit --output=.tmp/readiness/tasks-sync-first",
+  "whenToUse": [
+    "a feature branch needs a first-pass merge assessment",
+    "Codex must decide which deeper audits to run instead of guessing",
+    "a patch changes screens, services, schema, or tests and you need one review entrypoint"
+  ],
+  "inputs": [
+    "feature directory and any patch-scoped changed-files list",
+    "feature registry, tests, screen migration doc, schema, and sync rule evidence",
+    "optional audit work dir for colocated nested artifacts"
+  ],
+  "outputs": [
+    "JSON and Markdown readiness reports with reportVersion, skillId, suiteContractVersion, meta.featureSource, and artifactPaths metadata",
+    "recommendedCommands and nextActions for deterministic follow-up",
+    "nested triage and parity artifacts when run-audits or run-sync-audit are enabled"
+  ],
+  "followUpSkills": [
+    "audit-triage-orchestrator",
+    "feature-security-audit",
+    "screen-system-migrator"
+  ],
+  "readFirst": [
+    {
+      "path": "auth/constants/featureRegistry.ts",
+      "reason": "feature registration and metadata the readiness gate expects"
+    },
+    {
+      "path": "database/schema.ts",
+      "reason": "shared schema registration needed for data-bearing features"
+    },
+    {
+      "path": "database/sync-rules/sync-rules.yaml",
+      "reason": "sync evidence for local-first or replicated features"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "features/<feature>/screens/**",
+      "reason": "UI evidence that should trigger screen migration or accessibility follow-up",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/services/**",
+      "reason": "service and data-layer signals that select deep/security audits",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/hooks/**",
+      "reason": "stateful evidence that often expands the audit selection",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "__tests__/**",
+      "reason": "test evidence the gate uses to decide confidence",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "database/**",
+      "reason": "schema and sync indicators for data-bearing features",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm the chosen audit subset matches the actual changed surfaces instead of over-auditing the whole feature",
+    "confirm registry, schema, sync, tests, and migration-doc checks are based on real repo evidence paths",
+    "confirm the final go/no-go reflects the post-fix state by rerunning readiness after child audits"
+  ],
+  "falsePositiveGuards": [
+    "do not run every available audit when the changed-files scope clearly points to a smaller subset",
+    "treat missing feature resolution as an invocation failure, not as a pass with no blockers",
+    "when readiness recommends triage, keep the same changed-files scope so results stay comparable across reruns"
+  ],
+  "triageQuestions": [
+    "is this the first pass on a feature or patch that needs a go/no-go decision?",
+    "does the repo evidence suggest only UI, only data, or a broader multi-domain change?",
+    "should readiness produce a deterministic audit plan before Codex starts fixing code?"
+  ],
+  "references": [
+    "references/checklist.md"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/feature-ship-readiness/README.md",
+    "skillPath": ".agents/skills/feature-ship-readiness/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/feature-ship-readiness/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#feature-ship-readiness",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

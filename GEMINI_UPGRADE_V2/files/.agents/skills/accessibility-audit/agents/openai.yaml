@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility Audit"
+  short_description: "Accessibility Audit"
+  default_prompt: "Use $accessibility-audit to scan the requested scope, report blocker-level accessibility issues first, and finish with the smallest rerun-ready fix list."

@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["./themes.ts", "./ThemeProvider.tsx", "./index.ts", "../utils/createCustomTheme.ts"]
+}

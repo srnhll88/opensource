@@ -1,0 +1,33 @@
+# Cursor Rules — Expo Local-First Starter Kit
+
+Mirror of `AGENTS.md` and `CLAUDE.md`. Use those files for the full contract.
+
+## Stack
+
+- React Native / Expo SDK 52, TypeScript.
+- Local-first data: local SQLite ↔ PowerSync ↔ Supabase/Postgres.
+- UI: `design-system-v2` components, Screen system, and theme tokens.
+- Locales: `en`, `tr`, `es`, `ar`, `fr`, `de` with RTL verification for `ar`.
+
+## Always
+
+- Read/write feature data through PowerSync/local repositories.
+- Use `useQuery` from `@powersync/react`.
+- Validate dynamic SQL identifiers with `validateColumnName` or an allowlist.
+- Use `useTranslation()` for user-facing text and update all locales.
+- Use `useTheme()` and design-system components/tokens.
+- Keep schema, migrations, and sync rules aligned.
+- Run the relevant `.agents/skills` audit before finishing.
+
+## Never
+
+- Direct Supabase CRUD from app feature code.
+- PowerSync hook imports from `@powersync/react-native`.
+- Hardcoded copy, raw colors, magic spacing/radii/fonts, secrets, service-role keys, or PII logs.
+- Destructive live migrations without a staged compatibility plan.
+- Hand-edit `.claude/skills/**`; regenerate them from `.agents/skills/**`.
+- Invent absent paths such as `games/`, `server/`, `ui_latest/`, or `shared/templates/`.
+
+## Finish gates
+
+`npm run lint` · `npm run typecheck` · `npm test` · `npm run i18n:check` when copy changed · relevant `.agents/skills` audit · `npm run verify:docs` when docs/commands changed.

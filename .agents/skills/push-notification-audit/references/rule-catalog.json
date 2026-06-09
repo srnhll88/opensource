@@ -1,0 +1,53 @@
+{
+  "skillId": "push-notification-audit",
+  "ruleCount": 4,
+  "scripts": [
+    ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "PUSH-NOTIF-001",
+      "severity": "error",
+      "category": "notifications",
+      "message": "Push token registration lacks explicit cleanup or error handling.",
+      "remediation": "Provide catch blocks or invalid token delete routines in the registration lifecycle.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js",
+      "line": 21
+    },
+    {
+      "ruleId": "PUSH-NOTIF-002",
+      "severity": "error",
+      "category": "notifications",
+      "message": "Missing user notification preference gating check before push dispatch.",
+      "remediation": "Check user notification preferences from the database before triggering a push notification.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js",
+      "line": 29
+    },
+    {
+      "ruleId": "PUSH-NOTIF-003",
+      "severity": "warn",
+      "category": "notifications",
+      "message": "Notification trigger does not specify a channel or category.",
+      "remediation": "Pass a channelId or categoryId to allow the operating system to categorize the notification.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js",
+      "line": 37
+    },
+    {
+      "ruleId": "PUSH-NOTIF-004",
+      "severity": "warn",
+      "category": "notifications",
+      "message": "Notification queue does not enforce a maximum retry count limit.",
+      "remediation": "Define a max_retries or retryCount threshold on queue execution loop.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js",
+      "line": 45
+    }
+  ]
+}

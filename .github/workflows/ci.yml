@@ -1,0 +1,189 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CI Workflow — Expo Local-First Starter Kit
+#
+# Runs on every push to main and on all pull requests targeting main.
+# Jobs: type-check → lint → test (with coverage upload to Codecov)
+# ─────────────────────────────────────────────────────────────────────────────
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Cancel in-progress runs for the same branch/PR to save compute minutes
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  # ───────────────────────────────────────────────────────────────────────────
+  # Job 0: Commit message verification (on PRs)
+  # ───────────────────────────────────────────────────────────────────────────
+  commitlint:
+    name: Commit Lint
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+      - name: Install dependencies
+        run: |
+          npm ci --prefer-offline
+          npm install --save-dev @commitlint/cli @commitlint/config-conventional
+      - name: Validate PR commit messages
+        run: git log -1 --pretty=%B | npx commitlint --verbose
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Job 1: TypeScript type checking
+  # ───────────────────────────────────────────────────────────────────────────
+  type-check:
+    name: Type Check (tsc --noEmit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Run TypeScript type check
+        run: npx tsc --noEmit
+        env:
+          # Suppress Expo telemetry during CI
+          EXPO_NO_TELEMETRY: '1'
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Job 2: ESLint (including 5 custom rules in eslint-rules/)
+  # ───────────────────────────────────────────────────────────────────────────
+  lint:
+    name: Lint (ESLint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Run ESLint
+        run: npm run lint
+        env:
+          EXPO_NO_TELEMETRY: '1'
+
+      - name: Verify README documentation commands
+        run: npm run verify:docs
+
+      - name: Check translation files completeness
+        run: npm run i18n:check
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Job 3: Jest tests with coverage
+  # ───────────────────────────────────────────────────────────────────────────
+  test:
+    name: Test (Jest + Coverage)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Run Jest with coverage
+        run: npm run test:coverage -- --ci --passWithNoTests
+        env:
+          EXPO_NO_TELEMETRY: '1'
+          # Stub required env vars so modules that read them don't crash
+          EXPO_PUBLIC_SUPABASE_URL: 'http://localhost:54321'
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: 'test-anon-key'
+          EXPO_PUBLIC_POWERSYNC_URL: 'https://test.powersync.journeyapps.com'
+
+      - name: Upload coverage to Codecov
+        # Only upload on pushes to main (not on every PR to reduce noise)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: codecov/codecov-action@v4
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage/lcov.info
+          flags: unit
+          name: expo-local-first-starter-coverage
+          fail_ci_if_error: false # Don't break CI if Codecov is down
+
+      - name: Upload coverage report as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+  # ───────────────────────────────────────────────────────────────────────────
+  # Job 4: Bundle size budget check
+  # ───────────────────────────────────────────────────────────────────────────
+  bundle-size:
+    name: Bundle Size Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefer-offline
+          npm install --save-dev ajv
+          npx expo install react-dom react-native-web
+
+      - name: Export Web bundle
+        run: npx expo export --platform web
+
+      - name: Check bundle size budget
+        run: node scripts/measure-bundle.js

@@ -1,0 +1,98 @@
+{
+  "skillId": "performance-audit",
+  "title": "Performance Audit",
+  "kind": "scanner",
+  "summary": "Static scanner for render-path, list, import, timer, async-IO, and baseline performance regressions.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit ui and feature code for list rendering, heavy imports, timer leaks, async-io churn, and query or baseline regressions. use when a patch changes rendering, data loading, background work, or any user-perceived hot path.",
+  "primaryScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/performance-audit/scripts/run_performance_audit.js --feature=tasks --output=.tmp/performance/tasks.json",
+  "patchCommand": "node .agents/skills/performance-audit/scripts/run_performance_audit.js --dirs=features/tasks,shared --changed-files-file=.tmp/changed-files.txt --output=.tmp/performance/tasks-patch.json --baseline=.ui-baseline.json --emit-fix-plan",
+  "advancedCommand": "node .agents/skills/performance-audit/scripts/run_performance_audit.js --feature=tasks --strict-lists=true --strict-leaks=true --strict-async-io=true --strict-queries=true --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/performance/tasks-suppressions.json --output=.tmp/performance/tasks-governed.json",
+  "whenToUse": [
+    "a patch changes long lists, image-heavy screens, polling, timers, or background tasks",
+    "QA reports jank, slow mount, memory churn, or repeated query work",
+    "you need a baseline-aware merge gate for a performance-sensitive surface"
+  ],
+  "inputs": [
+    "feature screens, hooks, services, and any shared performance-sensitive helpers",
+    "optional baseline and metrics files for regression-aware review",
+    "optional governed suppressions for accepted debt"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+    "optional fix-plan JSON for safe performance hygiene edits",
+    "optional suppression ledger JSON for governed debt tracking"
+  ],
+  "followUpSkills": [
+    "design-system-compat-auditor",
+    "audit-triage-orchestrator",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": "design-system-v2/utils/performance.ts",
+      "reason": "shared performance helpers and conventions in DSv2"
+    },
+    {
+      "path": "design-system-v2/components/CachedImage.tsx",
+      "reason": "canonical image component and caching behavior"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "features/<feature>/screens/**",
+      "reason": "screen-level rendering, virtualization, and expensive composition",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/hooks/**",
+      "reason": "polling, intervals, subscriptions, and repeated query work",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/services/**",
+      "reason": "background work that can re-trigger rendering or network churn",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "design-system-v2/components/**",
+      "reason": "shared components that can fan out regressions broadly",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "notifications/screens/**",
+      "reason": "notification dashboards and history views with potentially heavy lists",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm long lists, heavy cards, and image-rich screens still use the intended caching, memoization, and virtualization approach",
+    "confirm timers, polling, and async effects are bounded and cleaned up on navigation changes",
+    "confirm governed suppressions are justified with a real owner, reason, and expiry before treating a performance regression as accepted debt"
+  ],
+  "falsePositiveGuards": [
+    "do not treat every async call as a performance defect; prioritize repeated or user-facing expensive work",
+    "rerun with the same baseline or changed-files scope when comparing regressions across iterations",
+    "escalate into design-system or testing follow-up when the bottleneck is a shared component or missing perf coverage"
+  ],
+  "triageQuestions": [
+    "did the patch touch long lists, image-heavy screens, timers, polling, or repeated queries?",
+    "is there an existing baseline or metrics file that should be preserved for deterministic gating?",
+    "should accessibility or testing follow-up run because the performance fix also changes user interaction patterns?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/performance-audit/README.md",
+    "skillPath": ".agents/skills/performance-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/performance-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#performance-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

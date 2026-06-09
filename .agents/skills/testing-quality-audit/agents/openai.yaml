@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testing Quality Audit"
+  short_description: "Testing Quality Audit"
+  default_prompt: "Use $testing-quality-audit to inspect test discipline, assertion quality, async hygiene, and feature-level coverage gaps."

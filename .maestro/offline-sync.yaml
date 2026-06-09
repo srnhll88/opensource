@@ -1,0 +1,39 @@
+# Maestro flow — the headline feature: create offline, then sync when back online.
+# Uses the in-app DevTools sync monitor + airplane-mode toggle.
+# Note: device airplane-mode control varies by platform; this flow uses the in-app
+# "simulate offline" toggle exposed by DevTools in __DEV__ builds (add testID below).
+appId: com.example.expolocalfirststarter
+---
+- launchApp
+- assertVisible:
+    id: "tasks.list.screen"
+# Go offline (DevTools simulated-offline switch)
+- tapOn:
+    id: "devtools.open"
+- tapOn:
+    id: "devtools.simulateOffline"
+- tapOn:
+    id: "devtools.close"
+# Create a task while offline
+- tapOn:
+    id: "task.create.fab"
+- tapOn:
+    id: "task.title.input"
+- inputText: "Offline task"
+- tapOn:
+    id: "task.save"
+- assertVisible: "Offline task"   # renders immediately from local SQLite
+# Confirm it is queued for upload
+- tapOn:
+    id: "devtools.open"
+- assertVisible:
+    id: "devtools.sync.queueCount"
+- takeScreenshot: offline-queued
+# Go back online and confirm the queue flushes
+- tapOn:
+    id: "devtools.simulateOffline"   # toggles back online
+- extendedWaitUntil:
+    visible:
+      id: "devtools.sync.idle"
+    timeout: 15000
+- takeScreenshot: online-synced

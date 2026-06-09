@@ -1,0 +1,22 @@
+name: ci-workflow-audit
+description: >-
+  audit .github/workflows for required quality gates (lint, typecheck, test,
+  e2e, i18n, perf), unpinned third-party actions, hardcoded secrets, and
+  missing least-privilege permissions. Use when CI workflows change or before a
+  release to confirm the merge gate is complete and hardened.
+kind: scanner
+primaryScript: .agents/skills/ci-workflow-audit/scripts/run_ci_workflow_audit.js
+entrypoints:
+  - .agents/skills/ci-workflow-audit/scripts/run_ci_workflow_audit.js
+readFirst:
+  - .github/workflows/ci.yml
+  - .github/workflows/e2e.yml
+  - package.json
+references:
+  - references/checklist.md
+  - references/rules.md
+  - references/rule-catalog.json
+  - references/skill-contract.json
+  - references/operating-playbook.md
+outputs:
+  - JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata

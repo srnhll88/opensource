@@ -1,0 +1,536 @@
+{
+  "indexVersion": "2.6.0",
+  "suiteContractVersion": "2026-06-v9",
+  "sourceFiles": [
+    ".agents/skills/SUITE_MANIFEST.json",
+    ".agents/skills/COMMAND_CATALOG.json"
+  ],
+  "skills": [
+    {
+      "id": "accessibility-audit",
+      "title": "Accessibility Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/accessibility-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/accessibility-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "followUpSkills": [
+        "design-system-compat-auditor",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch changes screens, modals, forms, pressables, icons, or gesture-heavy UI",
+        "a feature is moving to shared templates or DSv2 components",
+        "a release review needs a deterministic a11y blocker list before manual VoiceOver/TalkBack QA"
+      ],
+      "repoHotspots": [
+        "features/<feature>/screens/**",
+        "features/<feature>/components/**",
+        "notifications/screens/**",
+        "design-system-v2/components/**",
+        "design-system-v2/components/screen/**"
+      ]
+    },
+    {
+      "id": "audit-triage-orchestrator",
+      "title": "Audit Triage Orchestrator",
+      "kind": "orchestrator",
+      "skillContractPath": ".agents/skills/audit-triage-orchestrator/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/audit-triage-orchestrator/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/audit-triage-orchestrator/scripts/run_audit_triage.js",
+      "followUpSkills": [
+        "feature-security-audit",
+        "feature-deep-audit",
+        "design-system-compat-auditor"
+      ],
+      "entrySignals": [
+        "readiness has selected multiple audits and you need one remediation queue",
+        "a patch touches ui, data, tests, and sync concerns together",
+        "Codex needs one ranked owner-ordered backlog rather than many independent reports"
+      ],
+      "repoHotspots": [
+        "features/<feature>/**",
+        ".tmp/audit-triage/**",
+        ".agents/skills/tests/**"
+      ]
+    },
+    {
+      "id": "bundle-and-asset-audit",
+      "title": "Bundle & Asset Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/bundle-and-asset-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/bundle-and-asset-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+      "followUpSkills": [
+        "performance-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch adds or replaces image/video assets under assets/",
+        "metro.config.js properties or resolve features are changed",
+        "analyzing size regressions or loading speed optimization tasks"
+      ],
+      "repoHotspots": [
+        "metro.config.js",
+        "perf-budgets.json"
+      ]
+    },
+    {
+      "id": "data-integrity-audit",
+      "title": "Data Integrity Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/data-integrity-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/data-integrity-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/data-integrity-audit/scripts/run_data_integrity_audit.js",
+      "followUpSkills": [
+        "feature-security-audit",
+        "supabase-powersync-data-layer",
+        "audit-triage-orchestrator"
+      ],
+      "entrySignals": [
+        "a patch changes services, repositories, mapping code, migrations, or validation helpers",
+        "feature data is added or refactored and you need a deterministic correctness pass",
+        "manual QA has found duplicate, truncated, or mis-shaped records and you need code-level suspects"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/schemas/**",
+        "features/<feature>/types/**",
+        "supabase/**",
+        "database/**"
+      ]
+    },
+    {
+      "id": "dependency-health-audit",
+      "title": "Dependency Health Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/dependency-health-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/dependency-health-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js",
+      "followUpSkills": [
+        "expo-config-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch modifies dependencies in package.json",
+        "verifying library licenses and stability requirements"
+      ],
+      "repoHotspots": [
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    {
+      "id": "design-system-compat-auditor",
+      "title": "Design System Compatibility Auditor",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/design-system-compat-auditor/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/design-system-compat-auditor/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "followUpSkills": [
+        "screen-system-migrator",
+        "accessibility-audit",
+        "audit-triage-orchestrator"
+      ],
+      "entrySignals": [
+        "a screen or component is migrating into design-system-v2 or shared templates",
+        "a patch touches design-system imports, theme tokens, or canonical screen usage",
+        "you need a gate or baseline comparison before a UI-heavy merge"
+      ],
+      "repoHotspots": [
+        "features/<feature>/screens/**",
+        "features/<feature>/components/**",
+        "design-system-v2/components/**",
+        "design-system-v2/components/screen/**",
+        "features/<feature>/SCREEN_MIGRATION.md"
+      ]
+    },
+    {
+      "id": "expo-config-audit",
+      "title": "Expo Config Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/expo-config-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/expo-config-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/expo-config-audit/scripts/run_expo_config_audit.js",
+      "followUpSkills": [
+        "dependency-health-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch changes app.json, app.config.js, or eas.json",
+        "native iOS/Android permissions or app schemes are added/modified",
+        "EAS build/submit profiles or runtime versions are updated"
+      ],
+      "repoHotspots": [
+        "app.json",
+        "eas.json",
+        "metro.config.js"
+      ]
+    },
+    {
+      "id": "feature-deep-audit",
+      "title": "Feature Deep Audit",
+      "kind": "feature-scanner",
+      "skillContractPath": ".agents/skills/feature-deep-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/feature-deep-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "followUpSkills": [
+        "feature-security-audit",
+        "feature-ship-readiness",
+        "audit-triage-orchestrator"
+      ],
+      "entrySignals": [
+        "a feature has accumulated services, hooks, stores, and local persistence logic",
+        "readiness or triage indicates deep-audit is required for a data-bearing feature",
+        "a feature refactor needs a structural review beyond domain-specific scanners"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/hooks/**",
+        "features/<feature>/stores/**",
+        "features/<feature>/schemas/**",
+        "features/<feature>/screens/**"
+      ]
+    },
+    {
+      "id": "feature-security-audit",
+      "title": "Feature Security Audit",
+      "kind": "feature-scanner",
+      "skillContractPath": ".agents/skills/feature-security-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/feature-security-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/feature-security-audit/scripts/run_feature_security_audit.js",
+      "followUpSkills": [
+        "audit-triage-orchestrator",
+        "supabase-powersync-data-layer",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a feature touches privileged routes, user-scoped data, storage, edge functions, or direct Supabase access",
+        "readiness marks feature-migration-sync-audit or security as required",
+        "a patch changes auth, deep links, query construction, or data writes and needs a merge gate"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/screens/**",
+        "supabase/**",
+        "supabase/functions/**",
+        ".security/reports/**"
+      ]
+    },
+    {
+      "id": "feature-ship-readiness",
+      "title": "Feature Ship Readiness",
+      "kind": "readiness-gate",
+      "skillContractPath": ".agents/skills/feature-ship-readiness/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/feature-ship-readiness/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js",
+      "followUpSkills": [
+        "audit-triage-orchestrator",
+        "feature-security-audit",
+        "screen-system-migrator"
+      ],
+      "entrySignals": [
+        "a feature branch needs a first-pass merge assessment",
+        "Codex must decide which deeper audits to run instead of guessing",
+        "a patch changes screens, services, schema, or tests and you need one review entrypoint"
+      ],
+      "repoHotspots": [
+        "features/<feature>/screens/**",
+        "features/<feature>/services/**",
+        "features/<feature>/hooks/**",
+        "__tests__/**",
+        "database/**"
+      ]
+    },
+    {
+      "id": "i18n-audit",
+      "title": "i18n Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/i18n-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/i18n-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "followUpSkills": [
+        "accessibility-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch changes visible copy, alerts, notifications, or empty states",
+        "locale files under localization/translations/** changed",
+        "release QA found untranslated strings or locale-specific formatting mistakes"
+      ],
+      "repoHotspots": [
+        "features/<feature>/screens/**",
+        "features/<feature>/components/**",
+        "features/<feature>/utils/*I18n.ts",
+        "notifications/utils/LocalizedNotifications.ts",
+        "localization/translations/**"
+      ]
+    },
+    {
+      "id": "maestro-skill",
+      "title": "Maestro E2E Skill",
+      "kind": "reference",
+      "skillContractPath": ".agents/skills/maestro-skill/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/maestro-skill/references/operating-playbook.md",
+      "primaryScript": "",
+      "followUpSkills": [
+        "feature-ship-readiness",
+        "feature-security-audit",
+        "offline-sync-audit"
+      ],
+      "entrySignals": [
+        "a new feature needs a local-first versus direct-write decision",
+        "a refactor is moving code between repositories, hooks, and services",
+        "audit or readiness findings point to a data-layer architecture problem rather than a one-line bug"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/hooks/**",
+        "database/**",
+        "supabase/**",
+        "supabase/functions/**"
+      ]
+    },
+    {
+      "id": "migration-safety-audit",
+      "title": "Migration Safety Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/migration-safety-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/migration-safety-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/migration-safety-audit/scripts/run_migration_safety_audit.js",
+      "followUpSkills": [
+        "data-integrity-audit",
+        "offline-sync-audit",
+        "audit-triage-orchestrator"
+      ],
+      "entrySignals": [
+        "a patch changes schema tables or field properties under database/",
+        "SQL migration files are added under supabase/migrations/",
+        "PowerSync sync rules definitions are updated"
+      ],
+      "repoHotspots": [
+        "database/sync-rules/sync-rules.yaml",
+        "database/schema.ts"
+      ]
+    },
+    {
+      "id": "navigation-deeplink-audit",
+      "title": "Navigation & Deep Link Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/navigation-deeplink-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/navigation-deeplink-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js",
+      "followUpSkills": [
+        "observability-coverage-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch modifies navigation paths, route stacks, or tab bar options",
+        "deep linking schemes or DeepLinkService properties are updated",
+        "authentication redirect rules or gate logic are refactored"
+      ],
+      "repoHotspots": [
+        "auth/navigation/RootNavigator.tsx",
+        "auth/navigation/MainNavigator.tsx",
+        "notifications/services/DeepLinkService.ts"
+      ]
+    },
+    {
+      "id": "observability-coverage-audit",
+      "title": "Observability Coverage Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/observability-coverage-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/observability-coverage-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/observability-coverage-audit/scripts/run_observability_coverage_audit.js",
+      "followUpSkills": [
+        "testing-quality-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch adds try/catch code blocks",
+        "console logging or custom logger methods are updated",
+        "observability boots, transports, or Sentry setups are altered"
+      ],
+      "repoHotspots": [
+        "shared/logger.ts",
+        "observability/sentry.ts"
+      ]
+    },
+    {
+      "id": "offline-sync-audit",
+      "title": "Offline Sync Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/offline-sync-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/offline-sync-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/offline-sync-audit/scripts/run_offline_sync_audit.js",
+      "followUpSkills": [
+        "supabase-powersync-data-layer",
+        "feature-security-audit",
+        "audit-triage-orchestrator"
+      ],
+      "entrySignals": [
+        "a patch changes PowerSync flows, background sync, offline mutation queues, or replay logic",
+        "a feature adds write paths that must survive reconnect or retry safely",
+        "QA found stale pending state, duplicate replay, or unsynced mutation issues"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/hooks/**",
+        "database/**",
+        "scripts/migration-sync-rules-audit.js",
+        "games/**/services/storage/**"
+      ]
+    },
+    {
+      "id": "performance-audit",
+      "title": "Performance Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/performance-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/performance-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "followUpSkills": [
+        "design-system-compat-auditor",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch changes long lists, image-heavy screens, polling, timers, or background tasks",
+        "QA reports jank, slow mount, memory churn, or repeated query work",
+        "you need a baseline-aware merge gate for a performance-sensitive surface"
+      ],
+      "repoHotspots": [
+        "features/<feature>/screens/**",
+        "features/<feature>/hooks/**",
+        "features/<feature>/services/**",
+        "design-system-v2/components/**",
+        "notifications/screens/**"
+      ]
+    },
+    {
+      "id": "push-notification-audit",
+      "title": "Push Notification Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/push-notification-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/push-notification-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js",
+      "followUpSkills": [
+        "navigation-deeplink-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch modifies push notification handling logic",
+        "auditing user notification preference flows"
+      ],
+      "repoHotspots": [
+        "notifications/push/**",
+        "notifications/services/**",
+        "notifications/core/**",
+        "database/schemas/notifications.schema.ts"
+      ]
+    },
+    {
+      "id": "screen-system-migrator",
+      "title": "Screen System Migrator",
+      "kind": "screen-summary",
+      "skillContractPath": ".agents/skills/screen-system-migrator/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/screen-system-migrator/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js",
+      "followUpSkills": [
+        "design-system-compat-auditor",
+        "accessibility-audit",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a feature is migrating screens into shared templates or canonical Screen shells",
+        "readiness wants proof that SCREEN_MIGRATION.md matches the real feature state",
+        "a UI refactor needs a prioritized list of legacy shells and template candidates"
+      ],
+      "repoHotspots": [
+        "features/<feature>/screens/**",
+        "features/<feature>/components/**",
+        "design-system-v2/components/screen/**",
+        "design-system-v2/components/**"
+      ]
+    },
+    {
+      "id": "secrets-and-env-audit",
+      "title": "Secrets & Env Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/secrets-and-env-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/secrets-and-env-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js",
+      "followUpSkills": [
+        "expo-config-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "entrySignals": [
+        "a patch adds or modifies environment variable usage (process.env)",
+        "API keys, credentials, or remote endpoints are updated",
+        "configuring client-side integration helpers (such as Supabase credentials)"
+      ],
+      "repoHotspots": [
+        ".env.example",
+        "config/supabase.ts",
+        "database/connector.ts"
+      ]
+    },
+    {
+      "id": "supabase-powersync-data-layer",
+      "title": "Supabase PowerSync Data Layer",
+      "kind": "reference",
+      "skillContractPath": ".agents/skills/supabase-powersync-data-layer/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/supabase-powersync-data-layer/references/operating-playbook.md",
+      "primaryScript": "",
+      "followUpSkills": [
+        "feature-ship-readiness",
+        "feature-security-audit",
+        "offline-sync-audit"
+      ],
+      "entrySignals": [
+        "a new feature needs a local-first versus direct-write decision",
+        "a refactor is moving code between repositories, hooks, and services",
+        "audit or readiness findings point to a data-layer architecture problem rather than a one-line bug"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/hooks/**",
+        "database/**",
+        "supabase/**",
+        "supabase/functions/**"
+      ]
+    },
+    {
+      "id": "testing-quality-audit",
+      "title": "Testing Quality Audit",
+      "kind": "scanner",
+      "skillContractPath": ".agents/skills/testing-quality-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/testing-quality-audit/references/operating-playbook.md",
+      "primaryScript": ".agents/skills/testing-quality-audit/scripts/run_testing_quality_audit.js",
+      "followUpSkills": [
+        "feature-ship-readiness",
+        "audit-triage-orchestrator",
+        "feature-deep-audit"
+      ],
+      "entrySignals": [
+        "a patch adds new behavior but tests were thin, flaky, or recently refactored",
+        "release confidence depends on proving there are executable tests around critical services or hooks",
+        "Codex needs a deterministic list of test hygiene and coverage gaps before merge"
+      ],
+      "repoHotspots": [
+        "features/<feature>/services/**",
+        "features/<feature>/hooks/**",
+        "features/<feature>/screens/**",
+        "__tests__/**",
+        "test-support/**"
+      ]
+    }
+  ]
+}

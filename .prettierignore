@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+web-build/
+.expo/
+
+# Transient audit/scanner output
+.tmp/
+**/.tmp/
+
+# Self-governed AI skill suite: formatting here is owned by its own tooling
+# (sync_rule_catalogs.js / build-claude-skills.mjs) and enforced by
+# validate_skill_suite.js. Generated rule catalogs and the .claude mirror must
+# not be reformatted by Prettier, so the whole suite is left to that tooling.
+.agents/skills/
+.claude/
+
+# Lockfiles
+package-lock.json

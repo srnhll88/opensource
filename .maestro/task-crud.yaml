@@ -1,0 +1,23 @@
+# Maestro flow — create, edit, and complete a task (local-first write path).
+appId: com.example.expolocalfirststarter
+---
+- launchApp
+- assertVisible:
+    id: "tasks.list.screen"
+- tapOn:
+    id: "task.create.fab"
+- tapOn:
+    id: "task.title.input"
+- inputText: "Buy groceries"
+- tapOn:
+    id: "task.save"
+# The local SQLite write should render instantly (0ms latency claim).
+- assertVisible: "Buy groceries"
+- takeScreenshot: task-created
+# Complete it
+- tapOn: "Buy groceries"
+- tapOn:
+    id: "task.toggle.complete"
+- assertVisible:
+    id: "task.status.done"
+- takeScreenshot: task-completed

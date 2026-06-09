@@ -1,0 +1,53 @@
+{
+  "skillId": "bundle-and-asset-audit",
+  "ruleCount": 4,
+  "scripts": [
+    ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "BNDL-AST-001",
+      "severity": "error",
+      "category": "assets",
+      "message": "Oversized static asset detected in assets directory.",
+      "remediation": "Compress or optimize the image (e.g. converting to webp or using tinypng) to keep binary size small.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+      "line": 22
+    },
+    {
+      "ruleId": "BNDL-AST-002",
+      "severity": "warn",
+      "category": "assets",
+      "message": "Direct import of basic react-native Image component.",
+      "remediation": "Use expo-image or a CachedImage custom wrapper to enable faster rendering and caching.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+      "line": 30
+    },
+    {
+      "ruleId": "BNDL-AST-003",
+      "severity": "error",
+      "category": "assets",
+      "message": "Asset file size exceeds configured perf-budgets.json threshold.",
+      "remediation": "Reduce asset size or adjust budget limitations inside perf-budgets.json.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+      "line": 38
+    },
+    {
+      "ruleId": "BNDL-AST-004",
+      "severity": "warn",
+      "category": "assets",
+      "message": "Metro config does not enable modern resolver flags.",
+      "remediation": "Configure unstable_enablePackageExports to true inside metro.config.js for package resolution compliance.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+      "line": 46
+    }
+  ]
+}

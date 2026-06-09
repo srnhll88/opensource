@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./*.ts",
+    "../tokens/breakpoints.ts",
+    "../tokens/haptics.ts",
+    "../theme/index.ts",
+    "../theme/ThemeProvider.tsx",
+    "../theme/themes.ts"
+  ],
+  "exclude": ["../components/**/*", "../forms/**/*", "../hooks/**/*", "../premium/**/*"]
+}

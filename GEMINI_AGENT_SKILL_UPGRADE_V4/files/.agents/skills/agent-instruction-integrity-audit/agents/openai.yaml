@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Instruction Integrity Audit"
+  short_description: "Audit AI-agent instructions, generated Claude wrappers, cross-agent rule drift, stale path"
+  default_prompt: "Use $agent-instruction-integrity-audit to audit the relevant repo surface and produce JSON/Markdown/SARIF evidence."

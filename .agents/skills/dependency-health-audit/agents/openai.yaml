@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Health Audit"
+  short_description: "Dependency Health Audit"
+  default_prompt: "Use $dependency-health-audit to check package.json dependencies for unpinned versions, license issues, or duplications."

@@ -1,0 +1,11 @@
+flowchart TD
+    UI["React Native / Expo UI<br/>(LiquidGlass Design System v2)"]
+    SQLite["Local SQLite database<br/>(0ms reads & writes, works offline)"]
+    PS["PowerSync sync layer<br/>(conflict resolution, retry queue, delta)"]
+    SB["Supabase Cloud<br/>PostgreSQL · Auth · RLS · Edge Functions · Storage"]
+
+    UI -- "useQuery() / execute()" --> SQLite
+    SQLite -- "bidirectional WebSocket" --> PS
+    PS -- "Postgres logical replication" --> SB
+    SB -. "stream changes down" .-> PS
+    PS -. "hydrate local DB" .-> SQLite

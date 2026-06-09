@@ -1,0 +1,86 @@
+{
+  "skillId": "navigation-deeplink-audit",
+  "title": "Navigation & Deep Link Audit",
+  "kind": "scanner",
+  "summary": "Statically audits React Navigation configurations and DeepLinkService mappings for route mismatches and gate bypass issues.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit navigators and DeepLinkService for duplicate routes, auth gate bypass, invalid deep link routes, and missing fallback screen setup.",
+  "primaryScript": ".agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js --output=.tmp/nav-deeplink/tasks.json",
+  "patchCommand": "node .agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/nav-deeplink/tasks-patch.json",
+  "advancedCommand": "node .agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js --fail-on=warn --output=.tmp/nav-deeplink/tasks-strict.json",
+  "whenToUse": [
+    "a patch modifies navigation paths, route stacks, or tab bar options",
+    "deep linking schemes or DeepLinkService properties are updated",
+    "authentication redirect rules or gate logic are refactored"
+  ],
+  "inputs": [
+    "navigator files (RootNavigator, MainNavigator, AuthNavigator, TabNavigator)",
+    "DeepLinkService.ts file",
+    "optional suppression ledger for governed exceptions"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+    "optional fix-plan JSON for safe configurations",
+    "optional suppression ledger JSON when governed suppressions are enabled"
+  ],
+  "followUpSkills": [
+    "observability-coverage-audit",
+    "audit-triage-orchestrator",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": "auth/navigation/RootNavigator.tsx",
+      "reason": "entry point of application navigation structure"
+    },
+    {
+      "path": "notifications/services/DeepLinkService.ts",
+      "reason": "central map of incoming deep links and custom feature routes"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "auth/navigation/RootNavigator.tsx",
+      "reason": "layout switcher checking active user state",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "auth/navigation/MainNavigator.tsx",
+      "reason": "authenticated stack screens configuration",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "notifications/services/DeepLinkService.ts",
+      "reason": "deep link parsing and redirection helper",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "trigger deep linking redirects on devices using URI schemas to confirm correct routing",
+    "ensure an unauthenticated user cannot navigate directly to nested screens under MainNavigator"
+  ],
+  "falsePositiveGuards": [
+    "ignore temporary route paths or dev-only playground stack declarations",
+    "ignore warnings about feature routes not active in current configuration build flags"
+  ],
+  "triageQuestions": [
+    "did the navigator introduce screens with identical route names?",
+    "are any screens declared inside AuthNavigator that should be protected by the user auth check?",
+    "does the deep link service route map to existing navigators and screen parameters?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/navigation-deeplink-audit/README.md",
+    "skillPath": ".agents/skills/navigation-deeplink-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/navigation-deeplink-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#navigation-deeplink-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

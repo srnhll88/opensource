@@ -1,0 +1,122 @@
+{
+  "title": "Benachrichtigungen",
+  "settings": {
+    "title": "Benachrichtigungseinstellungen",
+    "globalToggle": "Benachrichtigungen aktivieren",
+    "globalDescription": "Benachrichtigungen von dieser App erhalten",
+    "sound": "Ton",
+    "vibration": "Vibration",
+    "quietHours": "Ruhezeiten",
+    "quietHoursDescription": "Benachrichtigungen während bestimmter Stunden stummschalten",
+    "quietHoursStart": "Startzeit",
+    "quietHoursEnd": "Endzeit",
+    "allowUrgent": "Dringende zulassen",
+    "allowUrgentDescription": "Benachrichtigungen mit hoher Priorität während der Ruhezeiten zulassen",
+    "categories": "Kategorien",
+    "resetDefaults": "Auf Standard zurücksetzen",
+    "resetConfirm": "Möchten Sie die Benachrichtigungseinstellungen wirklich zurücksetzen?"
+  },
+  "permissions": {
+    "title": "Benachrichtigungsberechtigungen",
+    "granted": "Benachrichtigungen sind aktiviert",
+    "denied": "Benachrichtigungen sind deaktiviert",
+    "undetermined": "Benachrichtigungsberechtigung nicht festgelegt",
+    "request": "Benachrichtigungen aktivieren",
+    "requestDescription": "Erlauben Sie Benachrichtigungen, um Erinnerungen und Updates zu erhalten",
+    "openSettings": "Einstellungen öffnen",
+    "openSettingsDescription": "Aktivieren Sie Benachrichtigungen in den Einstellungen Ihres Geräts"
+  },
+  "center": {
+    "title": "Benachrichtigungszentrale",
+    "empty": "Keine Benachrichtigungen",
+    "emptyDescription": "Sie sind auf dem neuesten Stand!",
+    "markAllRead": "Alle als gelesen markieren",
+    "clearAll": "Alle löschen",
+    "clearConfirm": "Alle Benachrichtigungen löschen?",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "older": "Älter",
+    "unread": "Ungelesen",
+    "all": "Alle"
+  },
+  "analytics": {
+    "title": "Benachrichtigungsanalyse",
+    "overview": "Übersicht",
+    "delivery": "Zustellung",
+    "engagement": "Interaktion",
+    "totalSent": "Insgesamt gesendet",
+    "totalDelivered": "Insgesamt zugestellt",
+    "totalInteracted": "Insgesamt interagiert",
+    "totalDismissed": "Insgesamt verworfen",
+    "deliveryRate": "Zustellrate",
+    "interactionRate": "Interaktionsrate",
+    "dismissalRate": "Verwerfungsrate",
+    "byCategory": "Nach Kategorie",
+    "byPriority": "Nach Priorität",
+    "trends": "Trends",
+    "last7Days": "Letzte 7 Tage",
+    "last30Days": "Letzte 30 Tage",
+    "peakHours": "Stoßzeiten der Interaktion",
+    "export": "Daten exportieren",
+    "reset": "Analyse zurücksetzen",
+    "resetConfirm": "Alle Analysedaten zurücksetzen? Dies kann nicht rückgängig gemacht werden.",
+    "noData": "Noch keine Analysedaten",
+    "noDataDescription": "Analysen werden angezeigt, sobald Sie Benachrichtigungen erhalten"
+  },
+  "channels": {
+    "default": "Standardbenachrichtigungen",
+    "highPriority": "Hohe Priorität",
+    "reminders": "Erinnerungen",
+    "messages": "Nachrichten",
+    "updates": "Updates",
+    "silent": "Lautlos",
+    "tasks": "Aufgaben"
+  },
+  "errors": {
+    "sendFailed": "Benachrichtigung konnte nicht gesendet werden",
+    "scheduleFailed": "Benachrichtigung konnte nicht geplant werden",
+    "permissionRequired": "Benachrichtigungsberechtigung erforderlich",
+    "rateLimited": "Zu viele Benachrichtigungen, bitte warten",
+    "quietHoursActive": "Benachrichtigungen sind während der Ruhezeiten pausiert"
+  },
+  "common": {
+    "tapToView": "Zum Ansehen tippen",
+    "tapToOpen": "Zum Öffnen tippen",
+    "viewDetails": "Details ansehen",
+    "dismiss": "Verwerfen",
+    "snooze": "Schlummern",
+    "markDone": "Als erledigt markieren"
+  },
+  "tasks": {
+    "label": "Aufgabenerinnerungen",
+    "description": "Erhalten Sie Hinweise zu überfälligen Aufgaben und bevorstehenden Fristen",
+    "due": {
+      "title": "📋 Aufgabe bald fällig",
+      "body": "{{taskName}} ist fällig {{dueTime}}"
+    },
+    "completed": {
+      "title": "✅ Aufgabe abgeschlossen",
+      "body": "Gut gemacht! Sie haben „{{taskName}}“ abgeschlossen"
+    },
+    "overdue": {
+      "title": "⚠️ Überfällige Aufgabe",
+      "body": "{{taskName}} war vor {{timeAgo}} fällig"
+    }
+  },
+  "system": {
+    "label": "Systembenachrichtigungen",
+    "description": "Erhalten Sie Updates zum Synchronisierungsstatus, zu Datenbankänderungen und zur Systemwartung",
+    "syncComplete": {
+      "title": "Synchronisierung abgeschlossen",
+      "body": "Ihre Daten wurden erfolgreich synchronisiert"
+    },
+    "updateAvailable": {
+      "title": "Update verfügbar",
+      "body": "Eine neue Version der App ist verfügbar"
+    },
+    "welcomeBack": {
+      "title": "Willkommen zurück!",
+      "body": "Wir haben Sie vermisst. Das haben Sie verpasst."
+    }
+  }
+}

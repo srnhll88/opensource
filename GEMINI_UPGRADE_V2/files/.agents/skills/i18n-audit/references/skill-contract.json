@@ -1,0 +1,105 @@
+{
+  "skillId": "i18n-audit",
+  "title": "i18n Audit",
+  "kind": "scanner",
+  "summary": "Static scanner for translation-key hygiene, hardcoded strings, locale parity, and date/time formatting drift.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit feature and shared code for hardcoded copy, missing translation keys, locale parity drift, and date or time formatting mistakes. use when ui text changes, locale files move, or translation regressions are suspected.",
+  "primaryScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/i18n-audit/scripts/run_i18n_audit.js --feature=tasks --output=.tmp/i18n/tasks.json",
+  "patchCommand": "node .agents/skills/i18n-audit/scripts/run_i18n_audit.js --dirs=features/tasks,localization --changed-files-file=.tmp/changed-files.txt --output=.tmp/i18n/tasks-patch.json --date-time-strict=true",
+  "advancedCommand": "node .agents/skills/i18n-audit/scripts/run_i18n_audit.js --feature=tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/i18n/tasks-suppressions.json --output=.tmp/i18n/tasks-governed.json",
+  "whenToUse": [
+    "a patch changes visible copy, alerts, notifications, or empty states",
+    "locale files under localization/translations/** changed",
+    "release QA found untranslated strings or locale-specific formatting mistakes"
+  ],
+  "inputs": [
+    "feature UI files and any shared formatting helpers the patch touched",
+    "translation resources under localization/translations/**",
+    "optional suppression ledger for governed exceptions"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+    "optional fix-plan JSON when a safe translation hygiene edit is available",
+    "optional suppression ledger JSON for governed debt tracking"
+  ],
+  "followUpSkills": [
+    "accessibility-audit",
+    "audit-triage-orchestrator",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": "localization/config.ts",
+      "reason": "base localization configuration and supported locales"
+    },
+    {
+      "path": "localization/formatters.ts",
+      "reason": "canonical date, number, and locale formatting helpers"
+    },
+    {
+      "path": "localization/hooks/useLocalization.ts",
+      "reason": "hook-level locale plumbing used by features"
+    },
+    {
+      "path": "localization/translations/en/",
+      "reason": "English baseline catalog"
+    },
+    {
+      "path": "localization/translations/tr/",
+      "reason": "Turkish catalog used alongside English in this snapshot"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "features/<feature>/screens/**",
+      "reason": "user-visible copy changes on screens and empty states",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/components/**",
+      "reason": "labels, buttons, banners, alerts, and cards",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "notifications/utils/LocalizedNotifications.ts",
+      "reason": "notification copy and scheduling text that must localize correctly",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "localization/translations/**",
+      "reason": "catalog keys and per-locale drift",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm the patch uses translation hooks or catalog keys instead of hard-coded copy on user-visible surfaces",
+    "confirm dates, times, numbers, units, and pluralization still use repo formatting helpers after the change",
+    "confirm locale-specific regressions are handed off to testing or readiness when the patch lacks coverage"
+  ],
+  "falsePositiveGuards": [
+    "do not flag internal debug strings or developer-only logs as ship-blocking translation debt",
+    "prefer changed-files scope for copy-heavy reruns so historical untranslated strings do not swamp the patch review",
+    "treat locale formatting helpers as authoritative before inventing feature-local formatting rules"
+  ],
+  "triageQuestions": [
+    "did the patch add new copy, alerts, empty states, or formatting-sensitive UI?",
+    "did it touch translation catalogs or feature-local i18n helpers?",
+    "should missing translations trigger testing and readiness follow-up before merge?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/i18n-audit/README.md",
+    "skillPath": ".agents/skills/i18n-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/i18n-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#i18n-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "title": "الإشعارات",
+  "settings": {
+    "title": "إعدادات الإشعارات",
+    "globalToggle": "تفعيل الإشعارات",
+    "globalDescription": "تلقي الإشعارات من هذا التطبيق",
+    "sound": "الصوت",
+    "vibration": "الاهتزاز",
+    "quietHours": "ساعات الهدوء",
+    "quietHoursDescription": "كتم الإشعارات خلال ساعات محددة",
+    "quietHoursStart": "وقت البدء",
+    "quietHoursEnd": "وقت الانتهاء",
+    "allowUrgent": "السماح بالهام",
+    "allowUrgentDescription": "السماح بالإشعارات عالية الأولوية خلال ساعات الهدوء",
+    "categories": "الفئات",
+    "resetDefaults": "إعادة تعيين الافتراضيات",
+    "resetConfirm": "هل أنت متأكد من رغبتك في إعادة تعيين إعدادات الإشعارات؟"
+  },
+  "permissions": {
+    "title": "أذونات الإشعارات",
+    "granted": "الإشعارات مفعلة",
+    "denied": "الإشعارات معطلة",
+    "undetermined": "لم يتم تعيين إذن الإشعارات",
+    "request": "تفعيل الإشعارات",
+    "requestDescription": "السماح بالإشعارات لتلقي التذكيرات والتحديثات",
+    "openSettings": "فتح الإعدادات",
+    "openSettingsDescription": "قم بتفعيل الإشعارات في إعدادات جهازك"
+  },
+  "center": {
+    "title": "مركز الإشعارات",
+    "empty": "لا توجد إشعارات",
+    "emptyDescription": "لقد انتهيت من كل شيء!",
+    "markAllRead": "تعيين الكل كمقروء",
+    "clearAll": "مسح الكل",
+    "clearConfirm": "مسح جميع الإشعارات؟",
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "older": "أقدم",
+    "unread": "غير مقروءة",
+    "all": "الكل"
+  },
+  "analytics": {
+    "title": "تحليلات الإشعارات",
+    "overview": "نظرة عامة",
+    "delivery": "التسليم",
+    "engagement": "التفاعل",
+    "totalSent": "إجمالي المرسل",
+    "totalDelivered": "إجمالي المستلم",
+    "totalInteracted": "إجمالي المتفاعل معه",
+    "totalDismissed": "إجمالي المتجاهل",
+    "deliveryRate": "معدل التسليم",
+    "interactionRate": "معدل التفاعل",
+    "dismissalRate": "معدل التجاهل",
+    "byCategory": "حسب الفئة",
+    "byPriority": "حسب الأولوية",
+    "trends": "الاتجاهات",
+    "last7Days": "آخر 7 أيام",
+    "last30Days": "آخر 30 يوم",
+    "peakHours": "ساعات ذروة التفاعل",
+    "export": "تصدير البيانات",
+    "reset": "إعادة تعيين التحليلات",
+    "resetConfirm": "إعادة تعيين كافة بيانات التحليلات؟ لا يمكن التراجع عن هذا الإجراء.",
+    "noData": "لا توجد بيانات تحليلات بعد",
+    "noDataDescription": "ستظهر التحليلات بمجرد تلقيك للإشعارات"
+  },
+  "channels": {
+    "default": "الإشعارات الافتراضية",
+    "highPriority": "أولوية مرتفعة",
+    "reminders": "التذكيرات",
+    "messages": "الرسائل",
+    "updates": "التحديثات",
+    "silent": "صامت",
+    "tasks": "المهام"
+  },
+  "errors": {
+    "sendFailed": "فشل إرسال الإشعار",
+    "scheduleFailed": "فشل جدولة الإشعار",
+    "permissionRequired": "إذن الإشعارات مطلوب",
+    "rateLimited": "إشعارات كثيرة جداً، يرجى الانتظار",
+    "quietHoursActive": "تم إيقاف الإشعارات مؤقتاً خلال ساعات الهدوء"
+  },
+  "common": {
+    "tapToView": "اضغط للعرض",
+    "tapToOpen": "اضغط للفتح",
+    "viewDetails": "عرض التفاصيل",
+    "dismiss": "تجاهل",
+    "snooze": "غفوة",
+    "markDone": "تعيين كمكتمل"
+  },
+  "tasks": {
+    "label": "تذكيرات المهام",
+    "description": "تلقي تنبيهات للمهام المتأخرة والمواعيد النهائية القادمة",
+    "due": {
+      "title": "📋 مهمة تستحق قريباً",
+      "body": "{{taskName}} تستحق {{dueTime}}"
+    },
+    "completed": {
+      "title": "✅ تم إكمال المهمة",
+      "body": "عمل رائع! لقد أكملت \"{{taskName}}\""
+    },
+    "overdue": {
+      "title": "⚠️ مهمة متأخرة",
+      "body": "كانت {{taskName}} تستحق منذ {{timeAgo}}"
+    }
+  },
+  "system": {
+    "label": "إشعارات النظام",
+    "description": "تلقي تحديثات حول حالة المزامنة، وتغييرات قاعدة البيانات، وصيانة النظام",
+    "syncComplete": {
+      "title": "اكتملت المزامنة",
+      "body": "تمت مزامنة بياناتك بنجاح"
+    },
+    "updateAvailable": {
+      "title": "يتوفر تحديث جديد",
+      "body": "يتوفر إصدار جديد من التطبيق"
+    },
+    "welcomeBack": {
+      "title": "أهلاً بك مجدداً!",
+      "body": "لقد افتقدناك. إليك ما فاتك."
+    }
+  }
+}

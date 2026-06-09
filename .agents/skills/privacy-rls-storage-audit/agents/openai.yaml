@@ -1,0 +1,4 @@
+interface:
+  display_name: "Privacy RLS Storage Audit"
+  short_description: "Audit Supabase row-level-security, storage bucket privacy, service-role exposure, and PII "
+  default_prompt: "Use $privacy-rls-storage-audit to audit the relevant repo surface and produce JSON/Markdown/SARIF evidence."

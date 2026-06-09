@@ -1,0 +1,11 @@
+flowchart TD
+    A["User action<br/>(add / edit / complete task)"] --> B["Write to local SQLite<br/>(client-generated UUID)"]
+    B --> C["UI updates instantly<br/>(0ms, optimistic)"]
+    B --> D{"Online?"}
+    D -- "No" --> E["Change stays in<br/>PowerSync upload queue"]
+    E -->|"connection restored"| F
+    D -- "Yes" --> F["PowerSync uploads change"]
+    F --> G["Supabase / Postgres<br/>(RLS enforced)"]
+    G --> H["Replicate to other devices"]
+    H --> I["Their local SQLite hydrates"]
+    I --> J["Their UI updates reactively"]

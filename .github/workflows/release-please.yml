@@ -1,0 +1,21 @@
+# Automated releases from Conventional Commits. Place at: .github/workflows/release-please.yml
+# Opens/maintains a release PR that updates CHANGELOG.md + version; merging it tags vX.Y.Z,
+# which triggers the existing release.yml.
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          release-type: node
+          # Uses release-please-config.json + .release-please-manifest.json at repo root.

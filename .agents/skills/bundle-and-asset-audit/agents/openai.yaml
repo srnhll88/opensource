@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bundle & Asset Audit"
+  short_description: "Bundle & Asset Audit"
+  default_prompt: "Use $bundle-and-asset-audit to check static asset sizes, look for raw image imports, and audit Metro configuration."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Offline Sync Audit"
+  short_description: "Offline Sync Audit"
+  default_prompt: "Use $offline-sync-audit to inspect retry, replay, queue durability, and mutation-scope risks in offline-capable paths."

@@ -1,0 +1,1186 @@
+{
+  "catalogVersion": "2.6.0",
+  "contractVersion": "2026-06-v9",
+  "root": ".agents/skills",
+  "readme": "Use this file as the machine-readable index of when to use each skill, which command template to run first, and which skill to chain next.",
+  "skills": [
+    {
+      "id": "accessibility-audit",
+      "title": "Accessibility Audit",
+      "summary": "Static React Native accessibility scanner for screens, components, and DSv2 migrations.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes screens, modals, forms, pressables, icons, or gesture-heavy UI",
+        "a feature is moving to shared templates or DSv2 components",
+        "a release review needs a deterministic a11y blocker list before manual VoiceOver/TalkBack QA"
+      ],
+      "inputs": [
+        "feature screen files under features/<feature>/**",
+        "shared UI touched by the patch under shared/** and design-system-v2/**",
+        "optional governed suppression ledger for accepted debt"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON when matching findings expose safe replacement metadata",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "design-system-compat-auditor",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/accessibility-audit/scripts/run_accessibility_audit.js --feature=tasks --output=.tmp/accessibility/tasks.json",
+      "patchCommand": "node .agents/skills/accessibility-audit/scripts/run_accessibility_audit.js --dirs=features/tasks,shared --changed-files-file=.tmp/changed-files.txt --output=.tmp/accessibility/tasks-patch.json --emit-fix-plan",
+      "advancedCommand": "node .agents/skills/accessibility-audit/scripts/run_accessibility_audit.js --feature=tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/accessibility/tasks-suppressions.json --output=.tmp/accessibility/tasks-governed.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/accessibility-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/accessibility-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "audit-triage-orchestrator",
+      "title": "Audit Triage Orchestrator",
+      "summary": "Repo-aware orchestrator that merges multiple audit outputs into one blocker queue.",
+      "kind": "orchestrator",
+      "primaryScript": ".agents/skills/audit-triage-orchestrator/scripts/run_audit_triage.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "readiness has selected multiple audits and you need one remediation queue",
+        "a patch touches ui, data, tests, and sync concerns together",
+        "Codex needs one ranked owner-ordered backlog rather than many independent reports"
+      ],
+      "inputs": [
+        "one feature-like scope under features/<feature> or another narrow dirs list",
+        "optional changed-files list to keep all child audits patch-scoped",
+        "optional work dir to retain child artifacts beside the summary"
+      ],
+      "outputs": [
+        "summary JSON and Markdown with reportVersion, selectedAudits, featureSelection, runFailures, and workDir metadata",
+        "child audit artifacts for every scanner that ran",
+        "normalized blocker queue for follow-up execution"
+      ],
+      "followUpSkills": [
+        "feature-security-audit",
+        "feature-deep-audit",
+        "design-system-compat-auditor"
+      ],
+      "references": [
+        "references/triage-policy.md"
+      ],
+      "featureCommand": "node .agents/skills/audit-triage-orchestrator/scripts/run_audit_triage.js --dirs=features/tasks --output=.tmp/triage/tasks.json --work-dir=.tmp/triage/tasks-artifacts",
+      "patchCommand": "node .agents/skills/audit-triage-orchestrator/scripts/run_audit_triage.js --dirs=features/tasks --only=security,data-integrity,offline-sync,deep-audit --changed-files-file=.tmp/changed-files.txt --output=.tmp/triage/tasks-patch.json --work-dir=.tmp/triage/tasks-patch-artifacts",
+      "advancedCommand": "node .agents/skills/audit-triage-orchestrator/scripts/run_audit_triage.js --dirs=features/tasks --skip=performance --fail-fast --output=.tmp/triage/tasks-fast.json --work-dir=.tmp/triage/tasks-fast-artifacts",
+      "artifacts": [
+        "json",
+        "markdown",
+        "child-artifacts"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/audit-triage-orchestrator/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/audit-triage-orchestrator/references/operating-playbook.md"
+    },
+    {
+      "id": "bundle-and-asset-audit",
+      "title": "Bundle & Asset Audit",
+      "summary": "Statically audits media asset sizes, performance budgets, and metro.config configurations for loading efficiency.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch adds or replaces image/video assets under assets/",
+        "metro.config.js properties or resolve features are changed",
+        "analyzing size regressions or loading speed optimization tasks"
+      ],
+      "inputs": [
+        "asset folder (assets/**)",
+        "budgets definition (perf-budgets.json)",
+        "metro configuration (metro.config.js)",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "performance-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js --output=.tmp/bundle-asset/tasks.json",
+      "patchCommand": "node .agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/bundle-asset/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/bundle-and-asset-audit/scripts/run_bundle_asset_audit.js --fail-on=warn --output=.tmp/bundle-asset/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/bundle-and-asset-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/bundle-and-asset-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "data-integrity-audit",
+      "title": "Data Integrity Audit",
+      "summary": "Static scanner for correctness issues in parsing, coercion, IDs, and schema-shaping logic.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/data-integrity-audit/scripts/run_data_integrity_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes services, repositories, mapping code, migrations, or validation helpers",
+        "feature data is added or refactored and you need a deterministic correctness pass",
+        "manual QA has found duplicate, truncated, or mis-shaped records and you need code-level suspects"
+      ],
+      "inputs": [
+        "feature data services, hooks, reducers, and mapping utilities",
+        "shared contracts and parsing utilities reused by the feature",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe coercion-related edits such as parseInt radix normalization",
+        "optional suppression ledger JSON for governed debt tracking"
+      ],
+      "followUpSkills": [
+        "feature-security-audit",
+        "supabase-powersync-data-layer",
+        "audit-triage-orchestrator"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/data-integrity-audit/scripts/run_data_integrity_audit.js --feature=tasks --output=.tmp/data-integrity/tasks.json",
+      "patchCommand": "node .agents/skills/data-integrity-audit/scripts/run_data_integrity_audit.js --dirs=features/tasks,shared/contracts --changed-files-file=.tmp/changed-files.txt --output=.tmp/data-integrity/tasks-patch.json --emit-fix-plan",
+      "advancedCommand": "node .agents/skills/data-integrity-audit/scripts/run_data_integrity_audit.js --feature=tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/data-integrity/tasks-suppressions.json --output=.tmp/data-integrity/tasks-governed.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/data-integrity-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/data-integrity-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "dependency-health-audit",
+      "title": "Dependency Health Audit",
+      "summary": "Checks for unpinned package ranges, duplicate packages, and known license violations in package.json.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch modifies dependencies in package.json",
+        "verifying library licenses and stability requirements"
+      ],
+      "inputs": [
+        "package.json and lockfile properties",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON when matching findings expose safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "expo-config-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js --output=.tmp/dependency-health/tasks.json",
+      "patchCommand": "node .agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/dependency-health/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js --fail-on=warn --output=.tmp/dependency-health/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/dependency-health-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/dependency-health-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "design-system-compat-auditor",
+      "title": "Design System Compatibility Auditor",
+      "summary": "DSv2 compatibility and regression scanner for screen shells, imports, tokens, and baseline drift.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a screen or component is migrating into design-system-v2 or shared templates",
+        "a patch touches design-system imports, theme tokens, or canonical screen usage",
+        "you need a gate or baseline comparison before a UI-heavy merge"
+      ],
+      "inputs": [
+        "screen and component files under the target dirs",
+        ".ui-audit-config.json and optional .ui-baseline.json at repo root",
+        "design-system-v2 ownership map and shared template exports"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe import normalization",
+        "optional suppression ledger JSON when using governed suppressions"
+      ],
+      "followUpSkills": [
+        "screen-system-migrator",
+        "accessibility-audit",
+        "audit-triage-orchestrator"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules-matrix.md",
+        "references/rule-catalog.json",
+        "references/ui-audit-config.example.json"
+      ],
+      "featureCommand": "node .agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js --mode=report --dirs=features/tasks --output=.tmp/design-system/tasks.json",
+      "patchCommand": "node .agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js --mode=gate --dirs=features/tasks,shared --changed-files-file=.tmp/changed-files.txt --baseline=.ui-baseline.json --output=.tmp/design-system/tasks-patch.json --emit-fix-plan",
+      "advancedCommand": "node .agents/skills/design-system-compat-auditor/scripts/run_design_system_audit.js --mode=gate --dirs=features/tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/design-system/tasks-suppressions.json --output=.tmp/design-system/tasks-governed.json --emit-fix-plan",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/design-system-compat-auditor/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/design-system-compat-auditor/references/operating-playbook.md"
+    },
+    {
+      "id": "expo-config-audit",
+      "title": "Expo Config Audit",
+      "summary": "Static Expo config validator for permission descriptors, schemes, updates, and EAS settings.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/expo-config-audit/scripts/run_expo_config_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes app.json, app.config.js, or eas.json",
+        "native iOS/Android permissions or app schemes are added/modified",
+        "EAS build/submit profiles or runtime versions are updated"
+      ],
+      "inputs": [
+        "app.json or app.config.* files",
+        "eas.json configuration",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON when matching findings expose safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "dependency-health-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/expo-config-audit/scripts/run_expo_config_audit.js --output=.tmp/expo-config/tasks.json",
+      "patchCommand": "node .agents/skills/expo-config-audit/scripts/run_expo_config_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/expo-config/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/expo-config-audit/scripts/run_expo_config_audit.js --fail-on=warn --output=.tmp/expo-config/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/expo-config-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/expo-config-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "feature-deep-audit",
+      "title": "Feature Deep Audit",
+      "summary": "Feature-level structural audit for architecture, persistence, service boundaries, and risky complexity.",
+      "kind": "feature-scanner",
+      "primaryScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a feature has accumulated services, hooks, stores, and local persistence logic",
+        "readiness or triage indicates deep-audit is required for a data-bearing feature",
+        "a feature refactor needs a structural review beyond domain-specific scanners"
+      ],
+      "inputs": [
+        "one resolvable feature directory under features/<feature>",
+        "optional changed-files list to keep the audit tied to the current patch",
+        "feature schema, service, hook, and state-management surfaces"
+      ],
+      "outputs": [
+        "JSON and Markdown reports with reportVersion, skillId, suiteContractVersion, featureSource, and artifactPaths metadata",
+        "parityAudit metadata when migration or sync signals are relevant",
+        "deterministic top-rule summaries for automation and reruns"
+      ],
+      "followUpSkills": [
+        "feature-security-audit",
+        "feature-ship-readiness",
+        "audit-triage-orchestrator"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/feature-deep-audit/scripts/run_deep_scanner.js --feature=tasks --output=.tmp/deep-audit/tasks",
+      "patchCommand": "node .agents/skills/feature-deep-audit/scripts/run_deep_scanner.js --feature=tasks --changed-files-file=.tmp/changed-files.txt --output=.tmp/deep-audit/tasks-patch",
+      "advancedCommand": "node .agents/skills/feature-deep-audit/scripts/run_deep_scanner.js --feature-dir=features/tasks --fail-on=medium --output=.tmp/deep-audit/tasks-strict",
+      "artifacts": [
+        "json",
+        "markdown"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": true,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/feature-deep-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/feature-deep-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "feature-security-audit",
+      "title": "Feature Security Audit",
+      "summary": "Feature-level security scanner plus migration/sync parity helper for privileged or data-bearing flows.",
+      "kind": "feature-scanner",
+      "primaryScript": ".agents/skills/feature-security-audit/scripts/run_feature_security_audit.js",
+      "secondaryScripts": [
+        ".agents/skills/feature-security-audit/scripts/run_feature_migration_sync_audit.js"
+      ],
+      "whenToUse": [
+        "a feature touches privileged routes, user-scoped data, storage, edge functions, or direct Supabase access",
+        "readiness marks feature-migration-sync-audit or security as required",
+        "a patch changes auth, deep links, query construction, or data writes and needs a merge gate"
+      ],
+      "inputs": [
+        "feature service, route, storage, auth, and write-path files",
+        "database/schema.ts, migrations, and database/sync-rules/sync-rules.yaml for parity analysis",
+        "optional feature-dir override when inferring the feature from path context"
+      ],
+      "outputs": [
+        "main audit Markdown, JSON, and SARIF with reportVersion, skillId, suiteContractVersion, changedFiles, and artifactPaths metadata",
+        "migration/sync parity helper JSON and Markdown with reportVersion, skillId, suiteContractVersion, featureSource, and summary metadata",
+        "ranked findings by severity and structured category summaries"
+      ],
+      "followUpSkills": [
+        "audit-triage-orchestrator",
+        "supabase-powersync-data-layer",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/severity-model.md"
+      ],
+      "featureCommand": "node .agents/skills/feature-security-audit/scripts/run_feature_security_audit.js --feature=tasks --report-dir=.tmp/security/tasks",
+      "patchCommand": "node .agents/skills/feature-security-audit/scripts/run_feature_security_audit.js --feature=tasks --changed-files-file=.tmp/changed-files.txt --report-dir=.tmp/security/tasks-patch",
+      "advancedCommand": "node .agents/skills/feature-security-audit/scripts/run_feature_migration_sync_audit.js --feature=tasks --feature-dir=features/tasks --output=.tmp/security/tasks-sync-parity",
+      "artifacts": [
+        "json",
+        "markdown"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": true,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/feature-security-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/feature-security-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "feature-ship-readiness",
+      "title": "Feature Ship Readiness",
+      "summary": "Front-door readiness gate that decides what to run next and what is still missing before merge.",
+      "kind": "readiness-gate",
+      "primaryScript": ".agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a feature branch needs a first-pass merge assessment",
+        "Codex must decide which deeper audits to run instead of guessing",
+        "a patch changes screens, services, schema, or tests and you need one review entrypoint"
+      ],
+      "inputs": [
+        "feature directory and any patch-scoped changed-files list",
+        "feature registry, tests, screen migration doc, schema, and sync rule evidence",
+        "optional audit work dir for colocated nested artifacts"
+      ],
+      "outputs": [
+        "JSON and Markdown readiness reports with reportVersion, skillId, suiteContractVersion, meta.featureSource, and artifactPaths metadata",
+        "recommendedCommands and nextActions for deterministic follow-up",
+        "nested triage and parity artifacts when run-audits or run-sync-audit are enabled"
+      ],
+      "followUpSkills": [
+        "audit-triage-orchestrator",
+        "feature-security-audit",
+        "screen-system-migrator"
+      ],
+      "references": [
+        "references/checklist.md"
+      ],
+      "featureCommand": "node .agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js --feature=tasks --output=.tmp/readiness/tasks",
+      "patchCommand": "node .agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js --feature=tasks --run-audits --run-sync-audit --changed-files-file=.tmp/changed-files.txt --audit-work-dir=.tmp/readiness/tasks-audits --output=.tmp/readiness/tasks-patch",
+      "advancedCommand": "node .agents/skills/feature-ship-readiness/scripts/run_feature_ship_readiness.js --feature-dir=features/tasks --run-sync-audit --output=.tmp/readiness/tasks-sync-first",
+      "artifacts": [
+        "json",
+        "markdown"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": true,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/feature-ship-readiness/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/feature-ship-readiness/references/operating-playbook.md"
+    },
+    {
+      "id": "i18n-audit",
+      "title": "i18n Audit",
+      "summary": "Static scanner for translation-key hygiene, hardcoded strings, locale parity, and date/time formatting drift.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/i18n-audit/scripts/run_i18n_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes visible copy, alerts, notifications, or empty states",
+        "locale files under localization/translations/** changed",
+        "release QA found untranslated strings or locale-specific formatting mistakes"
+      ],
+      "inputs": [
+        "feature UI files and any shared formatting helpers the patch touched",
+        "translation resources under localization/translations/**",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON when a safe translation hygiene edit is available",
+        "optional suppression ledger JSON for governed debt tracking"
+      ],
+      "followUpSkills": [
+        "accessibility-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/i18n-audit/scripts/run_i18n_audit.js --feature=tasks --output=.tmp/i18n/tasks.json",
+      "patchCommand": "node .agents/skills/i18n-audit/scripts/run_i18n_audit.js --dirs=features/tasks,localization --changed-files-file=.tmp/changed-files.txt --output=.tmp/i18n/tasks-patch.json --date-time-strict=true",
+      "advancedCommand": "node .agents/skills/i18n-audit/scripts/run_i18n_audit.js --feature=tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/i18n/tasks-suppressions.json --output=.tmp/i18n/tasks-governed.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/i18n-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/i18n-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "maestro-skill",
+      "title": "Maestro E2E Skill",
+      "summary": "Guidance-only skill to plan, author, repair, promote, and run Maestro E2E flows for this Expo / React Native local-first app.",
+      "kind": "reference",
+      "primaryScript": "",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes screens, navigation, forms, or the critical task / auth / offline-sync flows",
+        "flows under .maestro/ must be created, repaired, promoted, or run",
+        "a release review needs smoke + critical-path UI coverage before merge"
+      ],
+      "inputs": [
+        "the real flow suite under .maestro/**",
+        "screen and component sources under features/**, auth/**, notifications/**, design-system-v2/**",
+        "a seeded local Supabase test user for auth/task flows (see scripts/seed/)"
+      ],
+      "outputs": [
+        "guidance only: Maestro flow plans, authored .maestro/*.yaml flows, and a verification checklist (no scanner artifacts)"
+      ],
+      "followUpSkills": [
+        "accessibility-audit",
+        "design-system-compat-auditor",
+        "testing-quality-audit"
+      ],
+      "references": [
+        "references/flow-authoring-rules.md",
+        "references/official-maestro-reference.md",
+        "references/repo-testing-system.md"
+      ],
+      "featureCommand": "Read references/flow-authoring-rules.md, then author or run flows under .maestro/ for the feature.",
+      "patchCommand": "Run maestro test .maestro/<flow>.yaml locally or verify e2e flows in .github/workflows/e2e.yml.",
+      "advancedCommand": "Author multi-step flows under .maestro/ validating offline write queue persistence, disconnect, and reconnect sync.",
+      "artifacts": [],
+      "supportsRoot": false,
+      "supportsChangedFiles": false,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/maestro-skill/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/maestro-skill/references/operating-playbook.md"
+    },
+    {
+      "id": "migration-safety-audit",
+      "title": "Migration Safety Audit",
+      "summary": "Statically audits database schemas, SQL migrations, and PowerSync rules for destructive changes or configuration omissions.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/migration-safety-audit/scripts/run_migration_safety_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes schema tables or field properties under database/",
+        "SQL migration files are added under supabase/migrations/",
+        "PowerSync sync rules definitions are updated"
+      ],
+      "inputs": [
+        "schema files (database/schemas/*.ts)",
+        "sync rules yaml (database/sync-rules/sync-rules.yaml)",
+        "migration files (supabase/migrations/*.sql)",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "data-integrity-audit",
+        "offline-sync-audit",
+        "audit-triage-orchestrator"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/migration-safety-audit/scripts/run_migration_safety_audit.js --output=.tmp/migration-safety/tasks.json",
+      "patchCommand": "node .agents/skills/migration-safety-audit/scripts/run_migration_safety_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/migration-safety/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/migration-safety-audit/scripts/run_migration_safety_audit.js --fail-on=warn --output=.tmp/migration-safety/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/migration-safety-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/migration-safety-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "navigation-deeplink-audit",
+      "title": "Navigation & Deep Link Audit",
+      "summary": "Statically audits React Navigation configurations and DeepLinkService mappings for route mismatches and gate bypass issues.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch modifies navigation paths, route stacks, or tab bar options",
+        "deep linking schemes or DeepLinkService properties are updated",
+        "authentication redirect rules or gate logic are refactored"
+      ],
+      "inputs": [
+        "navigator files (RootNavigator, MainNavigator, AuthNavigator, TabNavigator)",
+        "DeepLinkService.ts file",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "observability-coverage-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js --output=.tmp/nav-deeplink/tasks.json",
+      "patchCommand": "node .agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/nav-deeplink/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/navigation-deeplink-audit/scripts/run_navigation_deeplink_audit.js --fail-on=warn --output=.tmp/nav-deeplink/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/navigation-deeplink-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/navigation-deeplink-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "observability-coverage-audit",
+      "title": "Observability Coverage Audit",
+      "summary": "Statically audits error logs, Sentry bootstraps, try/catch scopes, and console calls for swallowed errors and missing tracking hooks.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/observability-coverage-audit/scripts/run_observability_coverage_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch adds try/catch code blocks",
+        "console logging or custom logger methods are updated",
+        "observability boots, transports, or Sentry setups are altered"
+      ],
+      "inputs": [
+        "codebase files (JS, TS, TSX, JSX)",
+        "observability bootstrap (observability/sentry.ts)",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "testing-quality-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/observability-coverage-audit/scripts/run_observability_coverage_audit.js --output=.tmp/observability-coverage/tasks.json",
+      "patchCommand": "node .agents/skills/observability-coverage-audit/scripts/run_observability_coverage_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/observability-coverage/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/observability-coverage-audit/scripts/run_observability_coverage_audit.js --fail-on=warn --output=.tmp/observability-coverage/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/observability-coverage-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/observability-coverage-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "offline-sync-audit",
+      "title": "Offline Sync Audit",
+      "summary": "Static scanner for offline queue, retry, replay, and sync-resilience risks.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/offline-sync-audit/scripts/run_offline_sync_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes PowerSync flows, background sync, offline mutation queues, or replay logic",
+        "a feature adds write paths that must survive reconnect or retry safely",
+        "QA found stale pending state, duplicate replay, or unsynced mutation issues"
+      ],
+      "inputs": [
+        "feature write paths, queue helpers, and retry orchestration",
+        "database PowerSync configuration and sync rules",
+        "optional governed suppressions for accepted debt"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe remediation metadata",
+        "optional suppression ledger JSON for governed debt tracking"
+      ],
+      "followUpSkills": [
+        "supabase-powersync-data-layer",
+        "feature-security-audit",
+        "audit-triage-orchestrator"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/offline-sync-audit/scripts/run_offline_sync_audit.js --feature=tasks --output=.tmp/offline-sync/tasks.json",
+      "patchCommand": "node .agents/skills/offline-sync-audit/scripts/run_offline_sync_audit.js --dirs=features/tasks,database --changed-files-file=.tmp/changed-files.txt --output=.tmp/offline-sync/tasks-patch.json --emit-fix-plan",
+      "advancedCommand": "node .agents/skills/offline-sync-audit/scripts/run_offline_sync_audit.js --feature=tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/offline-sync/tasks-suppressions.json --output=.tmp/offline-sync/tasks-governed.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/offline-sync-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/offline-sync-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "performance-audit",
+      "title": "Performance Audit",
+      "summary": "Static scanner for render-path, list, import, timer, async-IO, and baseline performance regressions.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch changes long lists, image-heavy screens, polling, timers, or background tasks",
+        "QA reports jank, slow mount, memory churn, or repeated query work",
+        "you need a baseline-aware merge gate for a performance-sensitive surface"
+      ],
+      "inputs": [
+        "feature screens, hooks, services, and any shared performance-sensitive helpers",
+        "optional baseline and metrics files for regression-aware review",
+        "optional governed suppressions for accepted debt"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe performance hygiene edits",
+        "optional suppression ledger JSON for governed debt tracking"
+      ],
+      "followUpSkills": [
+        "design-system-compat-auditor",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/performance-audit/scripts/run_performance_audit.js --feature=tasks --output=.tmp/performance/tasks.json",
+      "patchCommand": "node .agents/skills/performance-audit/scripts/run_performance_audit.js --dirs=features/tasks,shared --changed-files-file=.tmp/changed-files.txt --output=.tmp/performance/tasks-patch.json --baseline=.ui-baseline.json --emit-fix-plan",
+      "advancedCommand": "node .agents/skills/performance-audit/scripts/run_performance_audit.js --feature=tasks --strict-lists=true --strict-leaks=true --strict-async-io=true --strict-queries=true --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/performance/tasks-suppressions.json --output=.tmp/performance/tasks-governed.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/performance-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/performance-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "push-notification-audit",
+      "title": "Push Notification Audit",
+      "summary": "Scans for registration, cleanup lifecycle, and preference checking logic for the notifications surface.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/push-notification-audit/scripts/run_push_notification_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch modifies push notification handling logic",
+        "auditing user notification preference flows"
+      ],
+      "inputs": [
+        "notification code files (notifications/)",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON when matching findings expose safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "navigation-deeplink-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/push-notification-audit/scripts/run_push_notification_audit.js --output=.tmp/push-notifications/tasks.json",
+      "patchCommand": "node .agents/skills/push-notification-audit/scripts/run_push_notification_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/push-notifications/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/push-notification-audit/scripts/run_push_notification_audit.js --fail-on=warn --output=.tmp/push-notifications/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/push-notification-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/push-notification-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "screen-system-migrator",
+      "title": "Screen System Migrator",
+      "summary": "Feature screen migration summarizer that reconciles SCREEN_MIGRATION.md with actual screen files.",
+      "kind": "screen-summary",
+      "primaryScript": ".agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a feature is migrating screens into shared templates or canonical Screen shells",
+        "readiness wants proof that SCREEN_MIGRATION.md matches the real feature state",
+        "a UI refactor needs a prioritized list of legacy shells and template candidates"
+      ],
+      "inputs": [
+        "features/<feature>/SCREEN_MIGRATION.md when present",
+        "actual screen files under the feature directory",
+        "shared template exports and DSv2 ownership notes"
+      ],
+      "outputs": [
+        "JSON and Markdown reports with reportVersion, skillId, suiteContractVersion, featureSource, focusMode, changedSummary, governance, and artifactPaths metadata",
+        "candidate screen lists for templating or canonical Screen migration",
+        "deterministic diffs between documented and scanned state"
+      ],
+      "followUpSkills": [
+        "design-system-compat-auditor",
+        "accessibility-audit",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/migration-checklist.md"
+      ],
+      "featureCommand": "node .agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js --feature=tasks --output=.tmp/screen-migration/tasks",
+      "patchCommand": "node .agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js --feature=tasks --changed-files-file=.tmp/changed-files.txt --focus-changed-only --output=.tmp/screen-migration/tasks-patch",
+      "advancedCommand": "node .agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js --feature-dir=features/tasks --refresh --limit=20 --output=.tmp/screen-migration/tasks-refresh",
+      "artifacts": [
+        "json",
+        "markdown"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": true,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/screen-system-migrator/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/screen-system-migrator/references/operating-playbook.md"
+    },
+    {
+      "id": "secrets-and-env-audit",
+      "title": "Secrets & Env Audit",
+      "summary": "Static code scanner for environment variable leaks, client-side secret exposure, and committed configuration secrets.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch adds or modifies environment variable usage (process.env)",
+        "API keys, credentials, or remote endpoints are updated",
+        "configuring client-side integration helpers (such as Supabase credentials)"
+      ],
+      "inputs": [
+        "codebase files (JS, TS, TSX, JSX)",
+        "env files (.env, .env.example, .env.local)",
+        "optional suppression ledger for governed exceptions"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe configurations",
+        "optional suppression ledger JSON when governed suppressions are enabled"
+      ],
+      "followUpSkills": [
+        "expo-config-audit",
+        "audit-triage-orchestrator",
+        "feature-ship-readiness"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js --feature=tasks --output=.tmp/secrets-audit/tasks.json",
+      "patchCommand": "node .agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/secrets-audit/tasks-patch.json",
+      "advancedCommand": "node .agents/skills/secrets-and-env-audit/scripts/run_secrets_env_audit.js --fail-on=warn --output=.tmp/secrets-audit/tasks-strict.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/secrets-and-env-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/secrets-and-env-audit/references/operating-playbook.md"
+    },
+    {
+      "id": "supabase-powersync-data-layer",
+      "title": "Supabase PowerSync Data Layer",
+      "summary": "Reference skill for choosing PowerSync, direct Supabase, or a hybrid design in this repo.",
+      "kind": "reference",
+      "primaryScript": "",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a new feature needs a local-first versus direct-write decision",
+        "a refactor is moving code between repositories, hooks, and services",
+        "audit or readiness findings point to a data-layer architecture problem rather than a one-line bug"
+      ],
+      "inputs": [
+        "planned or changed service, hook, schema, migration, and sync-rule surfaces",
+        "database/schema.ts, database/powersync.ts, database/PowerSyncProvider.tsx, and database/sync-rules/sync-rules.yaml",
+        "the feature’s expected read/write, offline, and retry behavior"
+      ],
+      "outputs": [
+        "guidance only; no executable scanner artifacts are produced",
+        "a concrete decision record for PowerSync versus Supabase ownership",
+        "a follow-up checklist of schema, service, audit, and readiness steps"
+      ],
+      "followUpSkills": [
+        "feature-ship-readiness",
+        "feature-security-audit",
+        "offline-sync-audit"
+      ],
+      "references": [
+        "references/decision-matrix.md",
+        "references/patterns.md"
+      ],
+      "featureCommand": "Read references/decision-matrix.md, then map the feature to PowerSync, direct Supabase, or hybrid ownership before writing code.",
+      "patchCommand": "Read references/patterns.md against the changed services, hooks, schema, migrations, and sync rules to confirm the architecture still matches repo conventions.",
+      "advancedCommand": "After deciding the target architecture, run feature-ship-readiness and feature-security-audit/feature-migration-sync-audit on the affected feature before merge.",
+      "artifacts": [],
+      "supportsRoot": false,
+      "supportsChangedFiles": false,
+      "supportsGovernedSuppressions": false,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/supabase-powersync-data-layer/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/supabase-powersync-data-layer/references/operating-playbook.md"
+    },
+    {
+      "id": "testing-quality-audit",
+      "title": "Testing Quality Audit",
+      "summary": "Static scanner for test discipline, assertion quality, async hygiene, and feature coverage gaps.",
+      "kind": "scanner",
+      "primaryScript": ".agents/skills/testing-quality-audit/scripts/run_testing_quality_audit.js",
+      "secondaryScripts": [],
+      "whenToUse": [
+        "a patch adds new behavior but tests were thin, flaky, or recently refactored",
+        "release confidence depends on proving there are executable tests around critical services or hooks",
+        "Codex needs a deterministic list of test hygiene and coverage gaps before merge"
+      ],
+      "inputs": [
+        "feature tests, mocks, and any changed shared test utilities",
+        "changed services or hooks that should have targeted test coverage",
+        "optional governed suppressions for accepted debt"
+      ],
+      "outputs": [
+        "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+        "optional fix-plan JSON for safe test hygiene edits",
+        "optional suppression ledger JSON for governed debt tracking"
+      ],
+      "followUpSkills": [
+        "feature-ship-readiness",
+        "audit-triage-orchestrator",
+        "feature-deep-audit"
+      ],
+      "references": [
+        "references/checklist.md",
+        "references/rules.md",
+        "references/rule-catalog.json"
+      ],
+      "featureCommand": "node .agents/skills/testing-quality-audit/scripts/run_testing_quality_audit.js --feature=tasks --output=.tmp/testing/tasks.json",
+      "patchCommand": "node .agents/skills/testing-quality-audit/scripts/run_testing_quality_audit.js --dirs=features/tasks,__tests__/features/tasks --changed-files-file=.tmp/changed-files.txt --output=.tmp/testing/tasks-patch.json --emit-fix-plan",
+      "advancedCommand": "node .agents/skills/testing-quality-audit/scripts/run_testing_quality_audit.js --feature=tasks --suppressions=.audit-suppressions.json --strict-suppressions=true --suppression-ledger-out=.tmp/testing/tasks-suppressions.json --output=.tmp/testing/tasks-governed.json",
+      "artifacts": [
+        "json",
+        "markdown",
+        "sarif"
+      ],
+      "supportsRoot": true,
+      "supportsChangedFiles": true,
+      "supportsGovernedSuppressions": true,
+      "supportsOutputBasePath": false,
+      "reportMetadataVersion": "2.5.0",
+      "suiteContractVersion": "2026-04-v8",
+      "skillContractPath": ".agents/skills/testing-quality-audit/references/skill-contract.json",
+      "operatingPlaybookPath": ".agents/skills/testing-quality-audit/references/operating-playbook.md"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "feature-review-gate",
+      "summary": "Default merge-review workflow for one feature or one feature-mapped patch.",
+      "steps": [
+        {
+          "order": 1,
+          "skill": "feature-ship-readiness",
+          "goal": "Decide whether the feature is wired correctly and select the minimum audit set."
+        },
+        {
+          "order": 2,
+          "skill": "audit-triage-orchestrator",
+          "goal": "Aggregate the required audit outputs into one owner-ordered queue when more than one audit is needed."
+        },
+        {
+          "order": 3,
+          "skill": "feature-security-audit",
+          "goal": "Review authz, injection, storage, route, and parity risk for data-bearing or privileged flows."
+        },
+        {
+          "order": 4,
+          "skill": "feature-deep-audit",
+          "goal": "Inspect architecture, state, and persistence drift when the feature is complex or data-heavy."
+        },
+        {
+          "order": 5,
+          "skill": "testing-quality-audit",
+          "goal": "Confirm targeted executable coverage and async-test hygiene before merge."
+        }
+      ]
+    },
+    {
+      "id": "ui-migration-pass",
+      "summary": "Recommended workflow for screen-system and design-system migration work.",
+      "steps": [
+        {
+          "order": 1,
+          "skill": "screen-system-migrator",
+          "goal": "Reconcile SCREEN_MIGRATION.md with actual screen files and prioritize migration targets."
+        },
+        {
+          "order": 2,
+          "skill": "design-system-compat-auditor",
+          "goal": "Check canonical screen shell usage, DSv2 import discipline, and baseline drift."
+        },
+        {
+          "order": 3,
+          "skill": "accessibility-audit",
+          "goal": "Catch static accessibility regressions before manual device QA."
+        },
+        {
+          "order": 4,
+          "skill": "performance-audit",
+          "goal": "Catch render-path or list regressions introduced by the UI refactor."
+        }
+      ]
+    },
+    {
+      "id": "data-layer-change",
+      "summary": "Recommended workflow for new or refactored local-first data flows.",
+      "steps": [
+        {
+          "order": 1,
+          "skill": "supabase-powersync-data-layer",
+          "goal": "Choose PowerSync, direct Supabase, or a hybrid architecture."
+        },
+        {
+          "order": 2,
+          "skill": "feature-ship-readiness",
+          "goal": "Verify schema, sync-rule, test, and migration evidence for the feature."
+        },
+        {
+          "order": 3,
+          "skill": "feature-security-audit",
+          "goal": "Check privileged writes, authz, and parity risk."
+        },
+        {
+          "order": 4,
+          "skill": "offline-sync-audit",
+          "goal": "Inspect retry, replay, and offline durability risks."
+        },
+        {
+          "order": 5,
+          "skill": "data-integrity-audit",
+          "goal": "Catch coercion, identity, and schema-shaping defects."
+        }
+      ]
+    },
+    {
+      "id": "patch-scoped-rerun",
+      "summary": "Fast-path rerun workflow when Codex only needs to validate the current patch.",
+      "steps": [
+        {
+          "order": 1,
+          "skill": "feature-ship-readiness",
+          "goal": "Infer the feature when possible and decide which deeper checks matter for the patch."
+        },
+        {
+          "order": 2,
+          "skill": "design-system-compat-auditor",
+          "goal": "Run if UI or screen files changed."
+        },
+        {
+          "order": 3,
+          "skill": "feature-security-audit",
+          "goal": "Run if data writes, auth, routes, or storage changed."
+        },
+        {
+          "order": 4,
+          "skill": "testing-quality-audit",
+          "goal": "Run when services, hooks, or tests changed and confidence is low."
+        },
+        {
+          "order": 5,
+          "skill": "audit-triage-orchestrator",
+          "goal": "Merge the patch-scoped outputs into one remediation queue."
+        }
+      ]
+    }
+  ]
+}

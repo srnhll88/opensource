@@ -1,0 +1,70 @@
+{
+  "skillId": "maestro-skill",
+  "title": "Maestro E2E Skill",
+  "kind": "reference",
+  "summary": "Guidance-only skill to plan, author, repair, promote, and run Maestro E2E flows for this Expo / React Native local-first app.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "Plan, author, repair, promote, and run Maestro end-to-end UI flows for this repo's critical task / auth / offline-sync paths. Treat any pre-existing testID as untrusted legacy evidence until validated.",
+  "primaryScript": "",
+  "secondaryScripts": [],
+  "featureCommand": "Read references/flow-authoring-rules.md, then author or run flows under .maestro/ for the feature.",
+  "patchCommand": "Run maestro test .maestro/<flow>.yaml locally or verify e2e flows in .github/workflows/e2e.yml.",
+  "advancedCommand": "Author multi-step flows under .maestro/ validating offline write queue persistence, disconnect, and reconnect sync.",
+  "whenToUse": [
+    "a patch changes screens, navigation, forms, or the critical task / auth / offline-sync flows",
+    "flows under .maestro/ must be created, repaired, promoted, or run",
+    "a release review needs smoke + critical-path UI coverage before merge"
+  ],
+  "inputs": [
+    "the real flow suite under .maestro/**",
+    "screen and component sources under features/**, auth/**, notifications/**, design-system-v2/**",
+    "a seeded local Supabase test user for auth/task flows (see scripts/seed/)"
+  ],
+  "outputs": [
+    "guidance only: Maestro flow plans, authored .maestro/*.yaml flows, and a verification checklist (no scanner artifacts)"
+  ],
+  "followUpSkills": [
+    "accessibility-audit",
+    "design-system-compat-auditor",
+    "testing-quality-audit"
+  ],
+  "readFirst": [
+    { "path": ".maestro/", "reason": "the real flow suite already present (smoke, auth, task-crud, offline-sync)" },
+    { "path": ".github/workflows/e2e.yml", "reason": "how flows run in CI on an Android emulator" },
+    { "path": "docs/DESIGN_SYSTEM.md", "reason": "UI ownership; selectors should target DSv2 components and stable labels" },
+    { "path": "features/tasks/screens/", "reason": "the headline local-first task screens to cover" }
+  ],
+  "repoHotspots": [
+    { "path": "features/tasks/screens/**", "reason": "task list, create, edit, complete", "existsInMemoSnapshot": true },
+    { "path": "auth/screens/**", "reason": "sign-in / sign-up flows that gate every other screen", "existsInMemoSnapshot": true },
+    { "path": "notifications/screens/**", "reason": "user-facing notification surfaces", "existsInMemoSnapshot": true },
+    { "path": "design-system-v2/components/**", "reason": "where stable testIDs and accessibility labels should originate", "existsInMemoSnapshot": true }
+  ],
+  "manualVerification": [
+    "run maestro test .maestro/<flow>.yaml locally or via .github/workflows/e2e.yml",
+    "confirm each flow passes twice in a row and cleans up created data",
+    "confirm selectors resolve without coordinate fallbacks"
+  ],
+  "falsePositiveGuards": [
+    "do not trust pre-existing testID values; record them as legacy_testid_untrusted until validated",
+    "generated draft flows are not production coverage until selectors, route entry, seed data, and cleanup pass",
+    "keep destructive and side-effecting actions out of smoke flows"
+  ],
+  "triageQuestions": [
+    "did the patch change a critical path (task CRUD, auth, offline sync) that smoke coverage must protect?",
+    "are the selectors stable user-visible text / accessibility labels, or brittle legacy testIDs?",
+    "does the flow need seeded data or cleanup to stay deterministic?"
+  ],
+  "references": [
+    "references/flow-authoring-rules.md",
+    "references/official-maestro-reference.md",
+    "references/repo-testing-system.md"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/maestro-skill/README.md",
+    "skillPath": ".agents/skills/maestro-skill/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/maestro-skill/references/operating-playbook.md",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

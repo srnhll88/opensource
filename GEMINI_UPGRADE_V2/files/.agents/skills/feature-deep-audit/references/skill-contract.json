@@ -1,0 +1,92 @@
+{
+  "skillId": "feature-deep-audit",
+  "title": "Feature Deep Audit",
+  "kind": "feature-scanner",
+  "summary": "Feature-level structural audit for architecture, persistence, service boundaries, and risky complexity.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit one feature for architectural drift, persistence leaks, state-management hazards, and service-boundary problems that lighter scanners miss. use after targeted domain audits or whenever a feature has become large, stateful, or hard to reason about.",
+  "primaryScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/feature-deep-audit/scripts/run_deep_scanner.js --feature=tasks --output=.tmp/deep-audit/tasks",
+  "patchCommand": "node .agents/skills/feature-deep-audit/scripts/run_deep_scanner.js --feature=tasks --changed-files-file=.tmp/changed-files.txt --output=.tmp/deep-audit/tasks-patch",
+  "advancedCommand": "node .agents/skills/feature-deep-audit/scripts/run_deep_scanner.js --feature-dir=features/tasks --fail-on=medium --output=.tmp/deep-audit/tasks-strict",
+  "whenToUse": [
+    "a feature has accumulated services, hooks, stores, and local persistence logic",
+    "readiness or triage indicates deep-audit is required for a data-bearing feature",
+    "a feature refactor needs a structural review beyond domain-specific scanners"
+  ],
+  "inputs": [
+    "one resolvable feature directory under features/<feature>",
+    "optional changed-files list to keep the audit tied to the current patch",
+    "feature schema, service, hook, and state-management surfaces"
+  ],
+  "outputs": [
+    "JSON and Markdown reports with reportVersion, skillId, suiteContractVersion, featureSource, and artifactPaths metadata",
+    "parityAudit metadata when migration or sync signals are relevant",
+    "deterministic top-rule summaries for automation and reruns"
+  ],
+  "followUpSkills": [
+    "feature-security-audit",
+    "feature-ship-readiness",
+    "audit-triage-orchestrator"
+  ],
+  "readFirst": [
+    {
+      "path": "auth/constants/featureRegistry.ts",
+      "reason": "feature registration and ownership metadata used by readiness flows"
+    },
+    {
+      "path": "features/<feature>/services/**",
+      "reason": "service layer where cross-cutting complexity usually accumulates"
+    },
+    {
+      "path": "features/<feature>/hooks/**",
+      "reason": "state and data-fetch orchestration"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "features/<feature>/services/**",
+      "reason": "async workflows, persistence, sync, and orchestration boundaries",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/hooks/**",
+      "reason": "stateful hooks that can hide stale closures or duplicated side effects",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/screens/**",
+      "reason": "entry surfaces that reveal cross-layer drift",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm the feature still has a single clear owner for state, persistence, and side effects after the refactor",
+    "confirm service, hook, and store layers are not duplicating transformations or network decisions",
+    "confirm any follow-up migration or readiness recommendations reflect the actual feature boundaries"
+  ],
+  "falsePositiveGuards": [
+    "do not treat thin presentational components as architectural drift unless they also own state or data writes",
+    "use changed-files scope when a focused patch touched only part of a large feature",
+    "escalate into security or data-layer skills when the report identifies cross-cutting issues outside the deep audit remit"
+  ],
+  "triageQuestions": [
+    "is the feature a data-bearing surface with services, hooks, stores, or offline state?",
+    "did readiness or triage select deep-audit as the next escalation?",
+    "would a structural report help more than a narrow rule-based scanner for this patch?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/feature-deep-audit/README.md",
+    "skillPath": ".agents/skills/feature-deep-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/feature-deep-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#feature-deep-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

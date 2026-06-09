@@ -1,0 +1,64 @@
+{
+  "skillId": "agent-instruction-integrity-audit",
+  "ruleCount": 5,
+  "scripts": [
+    ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "AGT-INT-001",
+      "severity": "error",
+      "category": "generator",
+      "message": "Claude wrapper references a non-existent skill generator path.",
+      "remediation": "Use .agents/skills/_tools/build-claude-skills.mjs and regenerate Claude skills.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js",
+      "line": 22
+    },
+    {
+      "ruleId": "AGT-INT-002",
+      "severity": "error",
+      "category": "locales",
+      "message": "Instruction surface does not preserve the canonical en/tr/es/ar locale contract.",
+      "remediation": "Update the instruction file to mention all four supported locales.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js",
+      "line": 23
+    },
+    {
+      "ruleId": "AGT-INT-003",
+      "severity": "warn",
+      "category": "paths",
+      "message": "Instruction surface contains stale absolute file:// paths or non-portable local paths.",
+      "remediation": "Use repo-relative paths only.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js",
+      "line": 24
+    },
+    {
+      "ruleId": "AGT-INT-004",
+      "severity": "error",
+      "category": "source-of-truth",
+      "message": "Claude skill mirror appears to be hand-edited or missing canonical source warning.",
+      "remediation": "Regenerate .claude/skills from .agents/skills.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js",
+      "line": 25
+    },
+    {
+      "ruleId": "AGT-INT-005",
+      "severity": "warn",
+      "category": "stale-claims",
+      "message": "Instruction references absent legacy folders.",
+      "remediation": "Remove fictional path claims and ground guidance in the current repo tree.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/agent-instruction-integrity-audit/scripts/run_agent_instruction_integrity_audit.js",
+      "line": 26
+    }
+  ]
+}

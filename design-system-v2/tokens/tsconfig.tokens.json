@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["./*.ts", "../theme/themes.ts", "../utils/colorUtils.ts"],
+  "exclude": ["../theme/ThemeProvider.tsx", "../theme/index.ts"]
+}

@@ -1,0 +1,32 @@
+# Dependabot — weekly dependency + GitHub Actions updates, grouped to reduce PR noise.
+# Place at: .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps"
+      prefix-development: "deps-dev"
+    groups:
+      expo:
+        patterns: ["expo", "expo-*", "@expo/*"]
+      react-navigation:
+        patterns: ["@react-navigation/*"]
+      powersync:
+        patterns: ["@powersync/*"]
+      dev-tooling:
+        dependency-type: "development"
+        patterns: ["eslint*", "prettier", "jest*", "@testing-library/*", "typescript", "@typescript-eslint/*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["ci"]
+    commit-message:
+      prefix: "ci"

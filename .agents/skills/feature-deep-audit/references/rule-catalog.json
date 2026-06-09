@@ -1,0 +1,130 @@
+{
+  "skillId": "feature-deep-audit",
+  "ruleCount": 11,
+  "scripts": [
+    ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "DEEP-REACT-001",
+      "severity": "high",
+      "category": "memory-leak",
+      "message": "Effect subscribes or starts an interval without a cleanup return.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 547
+    },
+    {
+      "ruleId": "DEEP-STATE-001",
+      "severity": "high",
+      "category": "render-thrash",
+      "message": "Zustand selector creates a new array without an equality function.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 506
+    },
+    {
+      "ruleId": "DEEP-STATE-002",
+      "severity": "high",
+      "category": "persisted-pii",
+      "message": "Persisted Zustand state appears to include sensitive fields without an explicit partialize guard.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 591
+    },
+    {
+      "ruleId": "DEEP-SUPABASE-001",
+      "severity": "critical",
+      "category": "silent-failure",
+      "message": "Supabase mutation is awaited without explicit error handling.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 449
+    },
+    {
+      "ruleId": "DEEP-SUPABASE-002",
+      "severity": "high",
+      "category": "sync-identity",
+      "message": "Supabase insert or upsert is missing an explicit client-generated id.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 484
+    },
+    {
+      "ruleId": "DEEP-SUPABASE-003",
+      "severity": "high",
+      "category": "tenant-scope",
+      "message": "Supabase update or delete appears to be missing an explicit tenant filter.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 567
+    },
+    {
+      "ruleId": "DEEP-SYNC-001",
+      "severity": "critical",
+      "category": "sync-parity",
+      "message": "PowerSync schema defines column '${localColumn}' for table '${tableName}', but this column does not exist in Supabase SQL migrations.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 351
+    },
+    {
+      "ruleId": "DEEP-SYNC-002",
+      "severity": "critical",
+      "category": "sync-parity",
+      "message": "Feature schema tables are not covered by SQL migrations.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 26
+    },
+    {
+      "ruleId": "DEEP-SYNC-003",
+      "severity": "critical",
+      "category": "sync-parity",
+      "message": "Feature schema tables are not covered by PowerSync sync rules.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 31
+    },
+    {
+      "ruleId": "DEEP-SYNC-004",
+      "severity": "high",
+      "category": "sync-registration",
+      "message": "Feature schema file exists but is not registered in database/schema.ts.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 36
+    },
+    {
+      "ruleId": "DEEP-SYNC-005",
+      "severity": "medium",
+      "category": "sync-parity",
+      "message": "PowerSync sync rules reference stale or schema-missing feature tables.",
+      "remediation": "",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/feature-deep-audit/scripts/run_deep_scanner.js",
+      "line": 41
+    }
+  ]
+}

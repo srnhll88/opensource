@@ -1,0 +1,122 @@
+{
+  "title": "Notifications",
+  "settings": {
+    "title": "Notification Settings",
+    "globalToggle": "Enable Notifications",
+    "globalDescription": "Receive notifications from this app",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "quietHours": "Quiet Hours",
+    "quietHoursDescription": "Silence notifications during specific hours",
+    "quietHoursStart": "Start Time",
+    "quietHoursEnd": "End Time",
+    "allowUrgent": "Allow Urgent",
+    "allowUrgentDescription": "Allow high-priority notifications during quiet hours",
+    "categories": "Categories",
+    "resetDefaults": "Reset to Defaults",
+    "resetConfirm": "Are you sure you want to reset notification settings?"
+  },
+  "permissions": {
+    "title": "Notification Permissions",
+    "granted": "Notifications are enabled",
+    "denied": "Notifications are disabled",
+    "undetermined": "Notification permission not set",
+    "request": "Enable Notifications",
+    "requestDescription": "Allow notifications to receive reminders and updates",
+    "openSettings": "Open Settings",
+    "openSettingsDescription": "Enable notifications in your device settings"
+  },
+  "center": {
+    "title": "Notification Center",
+    "empty": "No notifications",
+    "emptyDescription": "You're all caught up!",
+    "markAllRead": "Mark All as Read",
+    "clearAll": "Clear All",
+    "clearConfirm": "Clear all notifications?",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "older": "Older",
+    "unread": "Unread",
+    "all": "All"
+  },
+  "analytics": {
+    "title": "Notification Analytics",
+    "overview": "Overview",
+    "delivery": "Delivery",
+    "engagement": "Engagement",
+    "totalSent": "Total Sent",
+    "totalDelivered": "Total Delivered",
+    "totalInteracted": "Total Interacted",
+    "totalDismissed": "Total Dismissed",
+    "deliveryRate": "Delivery Rate",
+    "interactionRate": "Interaction Rate",
+    "dismissalRate": "Dismissal Rate",
+    "byCategory": "By Category",
+    "byPriority": "By Priority",
+    "trends": "Trends",
+    "last7Days": "Last 7 Days",
+    "last30Days": "Last 30 Days",
+    "peakHours": "Peak Engagement Hours",
+    "export": "Export Data",
+    "reset": "Reset Analytics",
+    "resetConfirm": "Reset all analytics data? This cannot be undone.",
+    "noData": "No analytics data yet",
+    "noDataDescription": "Analytics will appear as you receive notifications"
+  },
+  "channels": {
+    "default": "Default Notifications",
+    "highPriority": "High Priority",
+    "reminders": "Reminders",
+    "messages": "Messages",
+    "updates": "Updates",
+    "silent": "Silent",
+    "tasks": "Tasks"
+  },
+  "errors": {
+    "sendFailed": "Failed to send notification",
+    "scheduleFailed": "Failed to schedule notification",
+    "permissionRequired": "Notification permission required",
+    "rateLimited": "Too many notifications, please wait",
+    "quietHoursActive": "Notifications are paused during quiet hours"
+  },
+  "common": {
+    "tapToView": "Tap to view",
+    "tapToOpen": "Tap to open",
+    "viewDetails": "View details",
+    "dismiss": "Dismiss",
+    "snooze": "Snooze",
+    "markDone": "Mark as done"
+  },
+  "tasks": {
+    "label": "Task Reminders",
+    "description": "Receive alerts for overdue tasks and upcoming deadlines",
+    "due": {
+      "title": "📋 Task Due Soon",
+      "body": "{{taskName}} is due {{dueTime}}"
+    },
+    "completed": {
+      "title": "✅ Task Completed",
+      "body": "Great job! You completed \"{{taskName}}\""
+    },
+    "overdue": {
+      "title": "⚠️ Overdue Task",
+      "body": "{{taskName}} was due {{timeAgo}} ago"
+    }
+  },
+  "system": {
+    "label": "System Notifications",
+    "description": "Receive updates about sync status, database changes, and system maintenance",
+    "syncComplete": {
+      "title": "Sync Complete",
+      "body": "Your data has been synced successfully"
+    },
+    "updateAvailable": {
+      "title": "Update Available",
+      "body": "A new version of the app is available"
+    },
+    "welcomeBack": {
+      "title": "Welcome Back!",
+      "body": "We missed you. Here's what you've missed."
+    }
+  }
+}

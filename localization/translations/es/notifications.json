@@ -1,0 +1,122 @@
+{
+  "title": "Notificaciones",
+  "settings": {
+    "title": "Ajustes de notificaciones",
+    "globalToggle": "Activar notificaciones",
+    "globalDescription": "Recibir notificaciones de esta aplicación",
+    "sound": "Sonido",
+    "vibration": "Vibración",
+    "quietHours": "Horario silencioso",
+    "quietHoursDescription": "Silenciar notificaciones durante horas específicas",
+    "quietHoursStart": "Hora de inicio",
+    "quietHoursEnd": "Hora de finalización",
+    "allowUrgent": "Permitir urgentes",
+    "allowUrgentDescription": "Permitir notificaciones de alta prioridad durante el horario silencioso",
+    "categories": "Categorías",
+    "resetDefaults": "Restablecer valores predeterminados",
+    "resetConfirm": "¿Está seguro de que desea restablecer los ajustes de notificación?"
+  },
+  "permissions": {
+    "title": "Permisos de notificación",
+    "granted": "Las notificaciones están activadas",
+    "denied": "Las notificaciones están desactivadas",
+    "undetermined": "Permiso de notificación no configurado",
+    "request": "Activar notificaciones",
+    "requestDescription": "Permitir notificaciones para recibir recordatorios y actualizaciones",
+    "openSettings": "Abrir ajustes",
+    "openSettingsDescription": "Active las notificaciones en los ajustes de su dispositivo"
+  },
+  "center": {
+    "title": "Centro de notificaciones",
+    "empty": "Sin notificaciones",
+    "emptyDescription": "¡Estás al día!",
+    "markAllRead": "Marcar todas como leídas",
+    "clearAll": "Limpiar todo",
+    "clearConfirm": "¿Limpiar todas las notificaciones?",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "older": "Anteriores",
+    "unread": "No leídas",
+    "all": "Todas"
+  },
+  "analytics": {
+    "title": "Análisis de notificaciones",
+    "overview": "Resumen",
+    "delivery": "Entrega",
+    "engagement": "Interacción",
+    "totalSent": "Total enviadas",
+    "totalDelivered": "Total entregadas",
+    "totalInteracted": "Total interactuadas",
+    "totalDismissed": "Total descartadas",
+    "deliveryRate": "Tasa de entrega",
+    "interactionRate": "Tasa de interacción",
+    "dismissalRate": "Tasa de descarte",
+    "byCategory": "Por categoría",
+    "byPriority": "Por prioridad",
+    "trends": "Tendencias",
+    "last7Days": "Últimos 7 días",
+    "last30Days": "Últimos 30 días",
+    "peakHours": "Horas pico de interacción",
+    "export": "Exportar datos",
+    "reset": "Restablecer análisis",
+    "resetConfirm": "¿Restablecer todos los datos de análisis? Esto no se puede deshacer.",
+    "noData": "Aún no hay datos de análisis",
+    "noDataDescription": "Los análisis aparecerán a medida que reciba notificaciones"
+  },
+  "channels": {
+    "default": "Notificaciones predeterminadas",
+    "highPriority": "Prioridad alta",
+    "reminders": "Recordatorios",
+    "messages": "Mensajes",
+    "updates": "Actualizaciones",
+    "silent": "Silencioso",
+    "tasks": "Tareas"
+  },
+  "errors": {
+    "sendFailed": "Error al enviar la notificación",
+    "scheduleFailed": "Error al programar la notificación",
+    "permissionRequired": "Se requiere permiso de notificación",
+    "rateLimited": "Demasiadas notificaciones, por favor espere",
+    "quietHoursActive": "Las notificaciones están pausadas durante el horario silencioso"
+  },
+  "common": {
+    "tapToView": "Toca para ver",
+    "tapToOpen": "Toca para abrir",
+    "viewDetails": "Ver detalles",
+    "dismiss": "Descartar",
+    "snooze": "Posponer",
+    "markDone": "Marcar como hecho"
+  },
+  "tasks": {
+    "label": "Recordatorios de tareas",
+    "description": "Recibir alertas de tareas vencidas y próximos plazos",
+    "due": {
+      "title": "📋 Tarea próxima a vencer",
+      "body": "{{taskName}} vence {{dueTime}}"
+    },
+    "completed": {
+      "title": "✅ Tarea completada",
+      "body": "¡Buen trabajo! Has completado \"{{taskName}}\""
+    },
+    "overdue": {
+      "title": "⚠️ Tarea vencida",
+      "body": "{{taskName}} venció hace {{timeAgo}}"
+    }
+  },
+  "system": {
+    "label": "Notificaciones del sistema",
+    "description": "Recibir actualizaciones sobre el estado de sincronización, cambios en la base de datos y mantenimiento del sistema",
+    "syncComplete": {
+      "title": "Sincronización completa",
+      "body": "Tus datos se han sincronizado correctamente"
+    },
+    "updateAvailable": {
+      "title": "Actualización disponible",
+      "body": "Una nueva versión de la aplicación está disponible"
+    },
+    "welcomeBack": {
+      "title": "¡Bienvenido de nuevo!",
+      "body": "Te extrañamos. Esto es lo que te has perdido."
+    }
+  }
+}

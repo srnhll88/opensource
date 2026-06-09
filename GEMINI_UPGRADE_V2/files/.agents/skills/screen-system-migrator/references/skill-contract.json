@@ -1,0 +1,99 @@
+{
+  "skillId": "screen-system-migrator",
+  "title": "Screen System Migrator",
+  "kind": "screen-summary",
+  "summary": "Feature screen migration summarizer that reconciles SCREEN_MIGRATION.md with actual screen files.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "summarize one feature\u2019s screen migration state, template candidates, canonical screen targets, and remaining legacy shells. use before or during screen-system migration work and whenever ui readiness needs evidence from SCREEN_MIGRATION.md plus actual scans.",
+  "primaryScript": ".agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js --feature=tasks --output=.tmp/screen-migration/tasks",
+  "patchCommand": "node .agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js --feature=tasks --changed-files-file=.tmp/changed-files.txt --focus-changed-only --output=.tmp/screen-migration/tasks-patch",
+  "advancedCommand": "node .agents/skills/screen-system-migrator/scripts/summarize_screen_migration.js --feature-dir=features/tasks --refresh --limit=20 --output=.tmp/screen-migration/tasks-refresh",
+  "whenToUse": [
+    "a feature is migrating screens into shared templates or canonical Screen shells",
+    "readiness wants proof that SCREEN_MIGRATION.md matches the real feature state",
+    "a UI refactor needs a prioritized list of legacy shells and template candidates"
+  ],
+  "inputs": [
+    "features/<feature>/SCREEN_MIGRATION.md when present",
+    "actual screen files under the feature directory",
+    "shared template exports and DSv2 ownership notes"
+  ],
+  "outputs": [
+    "JSON and Markdown reports with reportVersion, skillId, suiteContractVersion, featureSource, focusMode, changedSummary, governance, and artifactPaths metadata",
+    "candidate screen lists for templating or canonical Screen migration",
+    "deterministic diffs between documented and scanned state"
+  ],
+  "followUpSkills": [
+    "design-system-compat-auditor",
+    "accessibility-audit",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": "design-system-v2/components/COMPONENT_OWNERSHIP_MAP.md",
+      "reason": "canonical ownership of Screen and other DSv2 shells"
+    },
+    {
+      "path": "design-system-v2/components/screen/index.ts",
+      "reason": "templated shell exports the repo wants to standardize on"
+    },
+    {
+      "path": "design-system-v2/components/screen/SCREEN_COMPONENT_REFACTOR_SPEC.md",
+      "reason": "template behavior and intended usage"
+    },
+    {
+      "path": "docs/DESIGN_SYSTEM.md",
+      "reason": "repo-wide UI guidance for canonical screens and templates"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "features/<feature>/screens/**",
+      "reason": "actual screen implementations that need reconciliation with the migration doc",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "features/<feature>/components/**",
+      "reason": "shared screen helpers that may hide shell drift",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "design-system-v2/components/screen/**",
+      "reason": "templates the migrator may recommend as the target shell",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "design-system-v2/components/**",
+      "reason": "canonical Screen and DSv2 wrappers",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "confirm the migration plan respects the feature-local SCREEN_MIGRATION.md when that file exists",
+    "confirm canonical Screen targets are not accidentally migrated onto a template that removes required behavior",
+    "confirm changed-only focus mode is used for patch reruns so large historical migrations do not obscure the current diff"
+  ],
+  "falsePositiveGuards": [
+    "do not treat scan-only output as stronger than an up-to-date SCREEN_MIGRATION.md unless the doc is obviously stale",
+    "preserve changed-files focus mode for narrow patch reviews to avoid reopening the whole migration backlog",
+    "hand off into design-system compatibility and accessibility once the migration target is known"
+  ],
+  "triageQuestions": [
+    "does the feature already track migration status in SCREEN_MIGRATION.md?",
+    "did the patch change screen shells, templates, or shared UI wrappers?",
+    "should the migration summary immediately trigger design-system or accessibility reruns?"
+  ],
+  "references": [
+    "references/migration-checklist.md"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/screen-system-migrator/README.md",
+    "skillPath": ".agents/skills/screen-system-migrator/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/screen-system-migrator/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#screen-system-migrator",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

@@ -1,0 +1,40 @@
+# Label configuration for pull request path changes (actions/labeler@v5 format)
+
+"area:auth":
+  - changed-files:
+      - any-glob-to-any-file: "auth/**/*"
+
+"area:database":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "database/**/*"
+          - "supabase/**/*"
+
+"area:design-system":
+  - changed-files:
+      - any-glob-to-any-file: "design-system-v2/**/*"
+
+"area:features":
+  - changed-files:
+      - any-glob-to-any-file: "features/**/*"
+
+"area:localization":
+  - changed-files:
+      - any-glob-to-any-file: "localization/**/*"
+
+"area:notifications":
+  - changed-files:
+      - any-glob-to-any-file: "notifications/**/*"
+
+"area:docs":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**/*"
+          - "**/*.md"
+
+"area:ci":
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**/*"
+          - "package.json"
+          - "package-lock.json"

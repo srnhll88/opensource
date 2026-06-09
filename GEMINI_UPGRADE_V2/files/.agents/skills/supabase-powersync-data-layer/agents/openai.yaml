@@ -1,0 +1,4 @@
+interface:
+  display_name: "Supabase PowerSync Data Layer"
+  short_description: "Supabase PowerSync Data Layer"
+  default_prompt: "Use $supabase-powersync-data-layer as the architecture/reference guide for powersync plus supabase flows, then hand execution to readiness and domain audits."

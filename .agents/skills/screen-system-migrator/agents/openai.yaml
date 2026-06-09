@@ -1,0 +1,4 @@
+interface:
+  display_name: "Screen System Migrator"
+  short_description: "Screen System Migrator"
+  default_prompt: "Use $screen-system-migrator before a screen migration batch to summarize candidate screens and canonical screen/template targets safely."

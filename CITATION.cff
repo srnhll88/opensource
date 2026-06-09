@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this starter kit, please cite it using the metadata below."
+title: "Expo Local-First Starter Kit"
+abstract: >-
+  A production-grade React Native / Expo template for offline-first mobile apps,
+  combining local SQLite + PowerSync sync, Supabase backend, authentication,
+  a notifications engine, a token-based design system, multi-locale i18n, and a
+  deterministic AI-agent audit skill suite.
+type: software
+authors:
+  - given-names: Halil
+    family-names: Sarı
+    alias: srnhll88
+repository-code: "https://github.com/srnhll88/opensource"
+url: "https://github.com/srnhll88/opensource"
+license: MIT
+keywords:
+  - expo
+  - react-native
+  - supabase
+  - powersync
+  - offline-first
+  - local-first
+  - typescript
+  - starter-kit
+  - design-system
+  - i18n

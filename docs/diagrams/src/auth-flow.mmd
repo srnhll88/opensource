@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant U as User
+    participant App as App (AuthNavigator)
+    participant SB as Supabase Auth
+    participant DB as Postgres (trigger + RLS)
+
+    U->>App: Enter email / password
+    App->>SB: signInWithPassword()
+    SB-->>App: session + JWT
+    App->>App: persist token in expo-secure-store
+    SB->>DB: trigger upserts user_profiles row
+    App-->>U: MainNavigator (authenticated)

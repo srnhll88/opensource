@@ -1,0 +1,23 @@
+name: maestro-skill
+description: >-
+  Plan, author, repair, promote, and run Maestro end-to-end UI flows for this
+  Expo / React Native local-first app. Use when a patch changes screens,
+  navigation, forms, or the critical task / auth / offline-sync paths and needs
+  deterministic E2E coverage, or when flows under .maestro/ must be created,
+  fixed, or verified. Treat any pre-existing testID as untrusted legacy
+  evidence until validated.
+kind: reference
+entrypoints: []
+readFirst:
+  - .maestro/
+  - .github/workflows/e2e.yml
+  - docs/DESIGN_SYSTEM.md
+  - features/tasks/screens/
+references:
+  - references/flow-authoring-rules.md
+  - references/official-maestro-reference.md
+  - references/repo-testing-system.md
+  - references/skill-contract.json
+  - references/operating-playbook.md
+outputs:
+  - guidance only: Maestro flow plans, authored .maestro/*.yaml flows, and a verification checklist

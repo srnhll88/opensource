@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Integrity Audit"
+  short_description: "Data Integrity Audit"
+  default_prompt: "Use $data-integrity-audit to surface error-level data correctness and SQL-shape risks first, then summarize the remaining manual-review findings."

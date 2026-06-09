@@ -1,0 +1,9 @@
+# Maestro smoke flow — app launches and renders the first screen.
+# Run: maestro test .maestro/smoke.yaml
+appId: com.example.expolocalfirststarter
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "auth.screen"   # add testID="auth.screen" to the auth landing screen
+- takeScreenshot: smoke-launch

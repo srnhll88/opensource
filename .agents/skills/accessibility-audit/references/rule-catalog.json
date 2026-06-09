@@ -1,0 +1,141 @@
+{
+  "skillId": "accessibility-audit",
+  "ruleCount": 12,
+  "scripts": [
+    ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "A11Y-FORM-001",
+      "severity": "warn",
+      "category": "form-label",
+      "message": "${inputMatch[1]} appears without explicit label metadata.",
+      "remediation": "Add label or accessibilityLabel so assistive technology can describe the control.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 145
+    },
+    {
+      "ruleId": "A11Y-IMAGE-001",
+      "severity": "warn",
+      "category": "image-metadata",
+      "message": "${imageMatch[1]} appears without explicit accessibility metadata.",
+      "remediation": "Provide accessibilityLabel for meaningful images or mark decorative images as inaccessible.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 133
+    },
+    {
+      "ruleId": "A11Y-INTERACT-001",
+      "severity": "warn",
+      "category": "interactive-label",
+      "message": "${match[1]} appears without accessibilityLabel.",
+      "remediation": "Add a concise accessibilityLabel that describes the action or state.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 65
+    },
+    {
+      "ruleId": "A11Y-INTERACT-002",
+      "severity": "warn",
+      "category": "interactive-role",
+      "message": "Interactive control with onPress appears without accessibilityRole.",
+      "remediation": "Add accessibilityRole such as button, link, switch, or checkbox.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 88
+    },
+    {
+      "ruleId": "A11Y-INTERACT-003",
+      "severity": "error",
+      "category": "interactive-hidden",
+      "message": "Interactive control is hidden from accessibility APIs.",
+      "remediation": "Do not hide actionable controls from assistive technology unless they are purely decorative duplicates.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 107
+    },
+    {
+      "ruleId": "A11Y-INTERACT-004",
+      "severity": "warn",
+      "category": "disabled-state",
+      "message": "Disabled interactive control appears without accessibilityState.disabled.",
+      "remediation": "Mirror disabled state with accessibilityState={{ disabled: true }}.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 98
+    },
+    {
+      "ruleId": "A11Y-MODAL-001",
+      "severity": "error",
+      "category": "modal-dismissal",
+      "message": "Modal appears without onRequestClose.",
+      "remediation": "Provide onRequestClose so Android and assistive users can dismiss the modal.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 169
+    },
+    {
+      "ruleId": "A11Y-STATUS-001",
+      "severity": "warn",
+      "category": "loading-state",
+      "message": "ActivityIndicator appears without assistive-tech label or role.",
+      "remediation": "Add accessibilityRole=\"progressbar\" or an accessibilityLabel that explains loading state.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 157
+    },
+    {
+      "ruleId": "A11Y-TEXT-001",
+      "severity": "warn",
+      "category": "text-readability",
+      "message": "Very small text size detected (${value}).",
+      "remediation": "Raise fontSize or move to a tokenized typography scale with better readability.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 183
+    },
+    {
+      "ruleId": "A11Y-TEXT-002",
+      "severity": "warn",
+      "category": "dynamic-type",
+      "message": "allowFontScaling={false} detected.",
+      "remediation": "Allow font scaling unless the UI has an explicitly reviewed accessibility exception.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 196
+    },
+    {
+      "ruleId": "A11Y-TEXT-003",
+      "severity": "warn",
+      "category": "dynamic-type",
+      "message": "maxFontSizeMultiplier is restricted to ${value}.",
+      "remediation": "Allow larger dynamic type unless product has an explicit, reviewed exception.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 210
+    },
+    {
+      "ruleId": "A11Y-TOUCH-001",
+      "severity": "warn",
+      "category": "touch-target",
+      "message": "Interactive control appears to define a touch target smaller than 44px.",
+      "remediation": "Increase hit target size or wrap the control with a larger accessible touch surface.",
+      "confidence": "",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/accessibility-audit/scripts/run_accessibility_audit.js",
+      "line": 119
+    }
+  ]
+}

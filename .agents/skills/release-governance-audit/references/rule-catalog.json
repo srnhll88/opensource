@@ -1,0 +1,64 @@
+{
+  "skillId": "release-governance-audit",
+  "ruleCount": 5,
+  "scripts": [
+    ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "REL-GOV-001",
+      "severity": "error",
+      "category": "ownership",
+      "message": "CODEOWNERS is missing or does not cover critical repo surfaces.",
+      "remediation": "Add CODEOWNERS entries for app, database, security, CI, and agent suite surfaces.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js",
+      "line": 22
+    },
+    {
+      "ruleId": "REL-GOV-002",
+      "severity": "warn",
+      "category": "dependencies",
+      "message": "Dependabot configuration missing or incomplete.",
+      "remediation": "Configure package-ecosystem updates for npm and GitHub Actions.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js",
+      "line": 23
+    },
+    {
+      "ruleId": "REL-GOV-003",
+      "severity": "error",
+      "category": "release",
+      "message": "Release automation configuration missing.",
+      "remediation": "Keep release-please config and manifest in sync.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js",
+      "line": 24
+    },
+    {
+      "ruleId": "REL-GOV-004",
+      "severity": "warn",
+      "category": "community",
+      "message": "Community health file missing.",
+      "remediation": "Add or maintain README, LICENSE, SECURITY, SUPPORT, CONTRIBUTING, and CODE_OF_CONDUCT.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js",
+      "line": 25
+    },
+    {
+      "ruleId": "REL-GOV-005",
+      "severity": "warn",
+      "category": "changelog",
+      "message": "Changelog or release notes may be stale.",
+      "remediation": "Update CHANGELOG or ensure release automation owns it.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/release-governance-audit/scripts/run_release_governance_audit.js",
+      "line": 26
+    }
+  ]
+}

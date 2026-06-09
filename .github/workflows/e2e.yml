@@ -1,0 +1,47 @@
+# E2E smoke tests on an Android emulator with Maestro. Place at: .github/workflows/e2e.yml
+name: E2E
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  maestro:
+    name: Maestro (Android emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci --prefer-offline
+
+      - name: Install Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      # Build a debug APK (expo prebuild + gradle) OR use a dev client / EAS build.
+      # Keeping this as a documented placeholder; wire to your preferred build path.
+      - name: Build debug APK
+        run: echo "TODO: npx expo prebuild && (cd android && ./gradlew assembleDebug)"
+
+      - name: Run smoke + auth flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          profile: pixel_6
+          script: maestro test .maestro/smoke.yaml .maestro/auth.yaml
+
+      - name: Upload Maestro artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maestro-artifacts
+          path: ~/.maestro/tests
+          retention-days: 7

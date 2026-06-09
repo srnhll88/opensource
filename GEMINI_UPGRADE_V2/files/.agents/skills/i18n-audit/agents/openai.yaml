@@ -1,0 +1,4 @@
+interface:
+  display_name: "i18n Audit"
+  short_description: "i18n Audit"
+  default_prompt: "Use $i18n-audit to scan the requested scope for hardcoded copy, missing keys, locale parity issues, and date/time formatting drift."

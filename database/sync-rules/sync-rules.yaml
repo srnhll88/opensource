@@ -1,0 +1,42 @@
+# =============================================================================
+# POWERSYNC SYNC RULES
+# =============================================================================
+# This file defines the synchronization rules between the server database
+# (Supabase/Postgres) and the client local SQLite database.
+# =============================================================================
+
+bucket_definitions:
+  # ==========================================================================
+  # USER DATA BUCKET
+  # ==========================================================================
+  # This bucket partitions data per user. Every user only syncs their own data.
+  user_data:
+    parameters: SELECT request.user_id() as user_id
+    data:
+      # Core User Profile & Account Data
+      - SELECT * FROM user_profiles WHERE id = bucket.user_id
+
+      # Push Notification Tokens
+      - SELECT * FROM push_tokens WHERE user_id = bucket.user_id
+
+      # Notification Queue
+      - SELECT * FROM notification_queue WHERE user_id = bucket.user_id
+
+      # User Notification Preferences
+      - SELECT * FROM user_notification_preferences WHERE user_id = bucket.user_id
+
+      # User Tasks (Sample Feature)
+      - SELECT * FROM tasks WHERE user_id = bucket.user_id
+
+      # --------------------------------------------------------------------------
+      # DEVELOPER EXAMPLE: How to add a new feature's sync rules
+      # --------------------------------------------------------------------------
+      # - SELECT * FROM user_tasks WHERE user_id = bucket.user_id
+
+  # ==========================================================================
+  # GLOBAL SETTINGS BUCKET
+  # ==========================================================================
+  # This bucket contains global configuration and feature flags synced to all clients.
+  global_settings:
+    data:
+      - SELECT * FROM feature_flags

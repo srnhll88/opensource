@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docs Contract Audit"
+  short_description: "Audit README, docs, and AI instructions for command/path drift and architecture claims tha"
+  default_prompt: "Use $docs-contract-audit to audit the relevant repo surface and produce JSON/Markdown/SARIF evidence."

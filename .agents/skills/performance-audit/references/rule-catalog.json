@@ -1,0 +1,185 @@
+{
+  "skillId": "performance-audit",
+  "ruleCount": 16,
+  "scripts": [
+    ".agents/skills/performance-audit/scripts/run_performance_audit.js"
+  ],
+  "rules": [
+    {
+      "ruleId": "PERF-ASYNC-001",
+      "severity": "error",
+      "category": "async-io",
+      "message": "await detected inside a loop; potential serialized IO hotspot.",
+      "remediation": "Batch or parallelize IO where ordering is not required.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 153
+    },
+    {
+      "ruleId": "PERF-ASYNC-003",
+      "severity": "error",
+      "category": "async-io",
+      "message": "forEach(async ...) detected; unmanaged async fan-out can hide failures and add churn.",
+      "remediation": "Use for...of with await or Promise.all with explicit concurrency limits.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 164
+    },
+    {
+      "ruleId": "PERF-ASYNC-004",
+      "severity": "error",
+      "category": "async-io",
+      "message": "Potentially unbounded Promise.all fan-out detected.",
+      "remediation": "Limit concurrency for large collections or server-heavy workloads.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 173
+    },
+    {
+      "ruleId": "PERF-IMG-001",
+      "severity": "warn",
+      "category": "images",
+      "message": "Remote image appears without explicit size hints.",
+      "remediation": "Set explicit width/height or a sized wrapper for remote images.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 196
+    },
+    {
+      "ruleId": "PERF-IMPORT-001",
+      "severity": "warn",
+      "category": "imports",
+      "message": "Heavy dependency import detected (${heavyImport}).",
+      "remediation": "Confirm this dependency belongs in the render path or lazy-load it when possible.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 207
+    },
+    {
+      "ruleId": "PERF-INLINE-001",
+      "severity": "warn",
+      "category": "render-path",
+      "message": "Block-bodied inline callback detected in JSX.",
+      "remediation": "Memoize or hoist stable callbacks out of render.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 141
+    },
+    {
+      "ruleId": "PERF-INLINE-STYLE-001",
+      "severity": "warn",
+      "category": "render-path",
+      "message": "Inline style object detected in JSX.",
+      "remediation": "Move stable style objects to StyleSheet or memoized helpers.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 131
+    },
+    {
+      "ruleId": "PERF-LIST-001",
+      "severity": "error",
+      "category": "lists",
+      "message": "ScrollView appears to render a mapped collection without virtualization.",
+      "remediation": "Use a virtualized list component for larger collections.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 102
+    },
+    {
+      "ruleId": "PERF-LIST-002",
+      "severity": "error",
+      "category": "lists",
+      "message": "Virtualized list appears without keyExtractor.",
+      "remediation": "Provide a stable keyExtractor to avoid remount churn and list identity bugs.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 84
+    },
+    {
+      "ruleId": "PERF-LIST-003",
+      "severity": "error",
+      "category": "lists",
+      "message": "Inline renderItem closure detected on a list component.",
+      "remediation": "Memoize renderItem or move it out of the render path.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 93
+    },
+    {
+      "ruleId": "PERF-LIST-005",
+      "severity": "error",
+      "category": "lists",
+      "message": "Index-based list key detected.",
+      "remediation": "Use stable item identifiers for list keys.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 111
+    },
+    {
+      "ruleId": "PERF-LOG-001",
+      "severity": "warn",
+      "category": "logging",
+      "message": "console.log/debug/info detected in app code.",
+      "remediation": "Remove noisy console calls from performance-sensitive code paths.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 74
+    },
+    {
+      "ruleId": "PERF-NAV-001",
+      "severity": "info",
+      "category": "ui-reactivity",
+      "message": "Theme/reactivity hook detected; confirm it is memoized appropriately in large render trees.",
+      "remediation": "Ensure heavy subtrees are memoized or derived outside hot render paths.",
+      "confidence": "low",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 217
+    },
+    {
+      "ruleId": "PERF-STATE-001",
+      "severity": "warn",
+      "category": "state",
+      "message": "Broad state selector detected.",
+      "remediation": "Select only the state slices required for the component.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 226
+    },
+    {
+      "ruleId": "PERF-STATE-002",
+      "severity": "warn",
+      "category": "state",
+      "message": "setState appears inside an iterative context.",
+      "remediation": "Batch state updates or accumulate results before a single state write.",
+      "confidence": "medium",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 238
+    },
+    {
+      "ruleId": "PERF-TIMER-001",
+      "severity": "error",
+      "category": "timers",
+      "message": "Very high-frequency interval detected (${interval}ms).",
+      "remediation": "Reduce timer frequency or replace it with event-driven updates.",
+      "confidence": "high",
+      "supportsFix": false,
+      "sourceScript": ".agents/skills/performance-audit/scripts/run_performance_audit.js",
+      "line": 185
+    }
+  ]
+}

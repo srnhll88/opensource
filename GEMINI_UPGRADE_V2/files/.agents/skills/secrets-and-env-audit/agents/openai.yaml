@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secrets & Env Audit"
+  short_description: "Secrets & Env Audit"
+  default_prompt: "Use $secrets-and-env-audit to check for committed secret configuration files, hardcoded keys, and client-side env leaks."

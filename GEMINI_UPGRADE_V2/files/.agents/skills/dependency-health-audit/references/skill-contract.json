@@ -1,0 +1,84 @@
+{
+  "skillId": "dependency-health-audit",
+  "title": "Dependency Health Audit",
+  "kind": "scanner",
+  "summary": "Static package dependency locked version, duplication, and compliance validator.",
+  "skillContractVersion": "2.5.0",
+  "suiteContractVersion": "2026-04-v8",
+  "description": "audit package dependencies for unpinned versions, outdated packages, duplicate dependencies, and license compliance in package.json.",
+  "primaryScript": ".agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js",
+  "secondaryScripts": [],
+  "featureCommand": "node .agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js --output=.tmp/dependency-health/tasks.json",
+  "patchCommand": "node .agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js --changed-files-file=.tmp/changed-files.txt --output=.tmp/dependency-health/tasks-patch.json",
+  "advancedCommand": "node .agents/skills/dependency-health-audit/scripts/run_dependency_health_audit.js --fail-on=warn --output=.tmp/dependency-health/tasks-strict.json",
+  "whenToUse": [
+    "a patch changes package.json or package-lock.json",
+    "adding new third-party node packages",
+    "troubleshooting build-time or Expo dependency resolution issues"
+  ],
+  "inputs": [
+    "package.json configurations",
+    "optional suppression ledger for governed exceptions"
+  ],
+  "outputs": [
+    "JSON, Markdown, and SARIF reports with reportVersion, skillId, suiteContractVersion, and artifactPaths metadata",
+    "optional fix-plan JSON when matching findings expose safe configurations",
+    "optional suppression ledger JSON when governed suppressions are enabled"
+  ],
+  "followUpSkills": [
+    "expo-config-audit",
+    "audit-triage-orchestrator",
+    "feature-ship-readiness"
+  ],
+  "readFirst": [
+    {
+      "path": "package.json",
+      "reason": "application package declarations"
+    },
+    {
+      "path": "package-lock.json",
+      "reason": "application lock file declarations"
+    }
+  ],
+  "repoHotspots": [
+    {
+      "path": "package.json",
+      "reason": "dependency registry definitions",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "package-lock.json",
+      "reason": "dependency lock file",
+      "existsInMemoSnapshot": true
+    },
+    {
+      "path": "eas.json",
+      "reason": "EAS configuration profiles",
+      "existsInMemoSnapshot": true
+    }
+  ],
+  "manualVerification": [
+    "run npm install and check lockfile stability",
+    "run npx expo install --check for Expo SDK pinned version alignment"
+  ],
+  "falsePositiveGuards": [
+    "ignore standard semver ranges like ^ and ~ unless they specifically resolve to unstable prerelease modules",
+    "license limits are mostly focused on copyleft production imports, not dev dependencies"
+  ],
+  "triageQuestions": [
+    "does the dependency list contain packages set to * or latest?",
+    "did the patch add duplicate dependencies in both dev and production pools?"
+  ],
+  "references": [
+    "references/checklist.md",
+    "references/rules.md",
+    "references/rule-catalog.json"
+  ],
+  "docs": {
+    "readmePath": ".agents/skills/dependency-health-audit/README.md",
+    "skillPath": ".agents/skills/dependency-health-audit/SKILL.md",
+    "operatingPlaybookPath": ".agents/skills/dependency-health-audit/references/operating-playbook.md",
+    "commandCatalogEntry": ".agents/skills/COMMAND_CATALOG.json#dependency-health-audit",
+    "suiteManifestPath": ".agents/skills/SUITE_MANIFEST.json"
+  }
+}

@@ -1,0 +1,6 @@
+flowchart LR
+    Trigger["Trigger<br/>(task due / system event)"] --> Queue["Local queue<br/>(buffer · rate limit · quiet hours)"]
+    Queue --> Edge["Supabase Edge Function<br/>(batch send)"]
+    Edge --> Expo["Expo Push API"]
+    Expo --> Device["Device notification"]
+    Device --> Action["Action buttons<br/>(complete · snooze · view)"]

@@ -1,0 +1,20 @@
+# gitleaks config. Place at repo root: .gitleaks.toml
+# Uses the default ruleset and allowlists the placeholder values in .env.example.
+title = "Expo Local-First Starter gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist template placeholders and example files"
+paths = [
+  '''\.env\.example$''',
+  '''README\.md$''',
+  '''enhancements/.*''',
+]
+regexes = [
+  # Placeholder secrets used throughout the template docs/examples.
+  '''x{4,}-?x*''',
+  '''your-[a-z-]+''',
+  '''test-anon-key''',
+]

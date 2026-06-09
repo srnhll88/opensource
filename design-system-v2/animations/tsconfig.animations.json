@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.tsx",
+    "../theme/index.ts",
+    "../theme/ThemeProvider.tsx",
+    "../theme/themes.ts",
+    "../tokens/index.ts",
+    "../tokens/**/*.ts",
+    "../utils/index.ts",
+    "../utils/*.ts",
+    "../hooks/index.ts",
+    "../hooks/*.ts",
+    "../hooks/*.tsx",
+    "../components/Icon.tsx",
+    "../components/Text.tsx"
+  ],
+  "exclude": ["../components/**/*", "../forms/**/*", "../premium/**/*", "../accessibility/**/*"]
+}
